@@ -20,6 +20,7 @@ const Navbar = () => {
 
   const navItems = [
     { name: "Home", href: "/", type: "route" },
+    { name: "Branches", href: "/branches", type: "route" },
     { name: "Hearing Aid", href: "/hearingAidTrial", type: "route" },
     { name: "Blog", href: "/blog", type: "route" },
     { name: "Services", href: "#services", type: "hash" },
@@ -80,7 +81,7 @@ const Navbar = () => {
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex space-x-8">
+          <nav className="hidden md:flex md:space-x-5 lg:space-x-8">
             {navItems.map((item) =>
               item.type === "route" ? (
                 <Link

@@ -1,31 +1,14 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import { FaFacebook, FaInstagram, FaYoutube } from "react-icons/fa";
 import { FaXTwitter } from "react-icons/fa6";
 import { CiLocationOn } from "react-icons/ci";
 import { IoCallOutline, IoTimeOutline } from "react-icons/io5";
 import { MdOutlineEmail } from "react-icons/md";
+import { ArrowRight, MapPin } from "lucide-react";
+import { branchesData } from "@/data/branches";
 
 const Footer = () => {
-  const branches = [
-    {
-      city: "Bhubaneswar",
-      title: "Bhubaneswar",
-      address:
-        "1st Floor, 772, Infront of Maharshi College, Saheed Nagar, Bhubaneswar, Odisha 751007",
-    },
-    {
-      city: "Cuttack",
-      title: "Cuttack",
-      address:
-        "1st floor, Near UCO Bank ATM, Kathagola road, Mangalabag, Cuttack, Odisha 753001",
-    },
-    {
-      city: "Jajpur",
-      title: "Jajpur",
-      address:
-        "Laxmi Bhandar, Duburi Rd, Near Bharat petrol pump, Duburi, Jajpur, Odisha 755026",
-    },
-  ];
 
   return (
     <footer className="bg-white text-gray-800 pt-16 pb-24">
@@ -107,6 +90,14 @@ const Footer = () => {
                 </a>
               </li>
               <li>
+                <Link
+                  to="/branches"
+                  className="text-gray-600 hover:text-clinic-primary transition-colors text-sm"
+                >
+                  Our Branches
+                </Link>
+              </li>
+              <li>
                 <a
                   href="/#services"
                   className="text-gray-600 hover:text-clinic-primary transition-colors text-sm"
@@ -148,12 +139,28 @@ const Footer = () => {
             </h3>
             <ul className="space-y-3">
               <li>
+                <Link
+                  to="/branches"
+                  className="text-gray-600 hover:text-clinic-primary transition-colors text-sm"
+                >
+                  Our Branches
+                </Link>
+              </li>
+              <li>
                 <a
                   href="/#services"
                   className="text-gray-600 hover:text-clinic-primary transition-colors text-sm"
                 >
                   Hearing Assessments
                 </a>
+              </li>
+              <li>
+                <Link
+                  to="/branches"
+                  className="text-gray-600 hover:text-clinic-primary transition-colors text-sm"
+                >
+                  Our Branches
+                </Link>
               </li>
               <li>
                 <a
@@ -164,12 +171,28 @@ const Footer = () => {
                 </a>
               </li>
               <li>
+                <Link
+                  to="/branches"
+                  className="text-gray-600 hover:text-clinic-primary transition-colors text-sm"
+                >
+                  Our Branches
+                </Link>
+              </li>
+              <li>
                 <a
                   href="/#services"
                   className="text-gray-600 hover:text-clinic-primary transition-colors text-sm"
                 >
                   Ear Wax Removal
                 </a>
+              </li>
+              <li>
+                <Link
+                  to="/branches"
+                  className="text-gray-600 hover:text-clinic-primary transition-colors text-sm"
+                >
+                  Our Branches
+                </Link>
               </li>
               <li>
                 <a
@@ -180,12 +203,28 @@ const Footer = () => {
                 </a>
               </li>
               <li>
+                <Link
+                  to="/branches"
+                  className="text-gray-600 hover:text-clinic-primary transition-colors text-sm"
+                >
+                  Our Branches
+                </Link>
+              </li>
+              <li>
                 <a
                   href="/#services"
                   className="text-gray-600 hover:text-clinic-primary transition-colors text-sm"
                 >
                   Speech Therapy
                 </a>
+              </li>
+              <li>
+                <Link
+                  to="/branches"
+                  className="text-gray-600 hover:text-clinic-primary transition-colors text-sm"
+                >
+                  Our Branches
+                </Link>
               </li>
               <li>
                 <a
@@ -235,39 +274,77 @@ const Footer = () => {
 
         {/* Our Clinic Branches */}
         <div className="border-t border-gray-200 mt-12 pt-10">
-          <div className="text-center md:text-left mb-6">
-            <h3 className="text-xl font-bold text-gray-900">
-              Our Clinic Branches
-            </h3>
-            <p className="text-gray-600 text-sm mt-1">
-              Visit our hearing care specialists at any of our branches across Odisha
-            </p>
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+            <div>
+              <h3 className="text-xl font-bold text-gray-900">
+                Branch Directory
+              </h3>
+              <p className="text-gray-600 text-sm mt-1">
+                Bhubaneswar, Cuttack &amp; Jajpur — serving patients across Odisha
+              </p>
+            </div>
+            <Link
+              to="/branches"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-clinic-primary hover:text-clinic-accent transition-colors"
+            >
+              <span>View all branch details &amp; maps</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {branches.map((branch, idx) => (
+            {branchesData.map((branch) => (
               <div
-                key={idx}
+                key={branch.id}
                 className="bg-gray-50 border border-gray-200/80 rounded-xl p-5 hover:border-clinic-primary/50 transition-all duration-300 shadow-sm hover:shadow-md flex flex-col justify-between"
               >
                 <div>
-                  <div className="flex items-center space-x-2 text-clinic-primary font-bold text-base mb-2">
-                    <CiLocationOn className="h-6 w-6 flex-shrink-0 text-clinic-primary" />
-                    <span>{branch.title}</span>
+                  <div className="flex items-center justify-between gap-2 mb-2">
+                    <div className="flex items-center space-x-2 text-clinic-accent font-bold text-base">
+                      <CiLocationOn className="h-5 w-5 flex-shrink-0 text-clinic-primary" />
+                      <span>{branch.city}</span>
+                    </div>
+                    <span className="text-[11px] font-medium text-clinic-primary bg-clinic-muted px-2 py-0.5 rounded-full">
+                      {branch.badge}
+                    </span>
                   </div>
-                  <p className="text-gray-600 text-sm leading-relaxed mb-6 pl-8">
+                  <p className="text-gray-600 text-sm leading-relaxed mb-3 pl-7">
                     {branch.address}
                   </p>
+                  <div className="pl-7 space-y-1 text-xs text-gray-500 mb-4">
+                    <p className="flex items-center gap-1.5">
+                      <IoCallOutline className="h-3.5 w-3.5 text-clinic-primary" />
+                      <a
+                        href={branch.telHref}
+                        className="font-medium text-gray-700 hover:text-clinic-primary"
+                      >
+                        {branch.phone}
+                      </a>
+                    </p>
+                    <p className="flex items-center gap-1.5">
+                      <IoTimeOutline className="h-3.5 w-3.5 text-clinic-primary" />
+                      <span>{branch.hours}</span>
+                    </p>
+                  </div>
                 </div>
-                <div className="pt-3 border-t border-gray-200/60">
+
+                <div className="pt-3 border-t border-gray-200/60 flex items-center gap-2">
                   <a
-                    href="tel:+917205454269"
-                    className="w-full flex items-center justify-center gap-2 bg-clinic-primary hover:bg-clinic-accent text-white font-medium py-2.5 px-4 rounded-lg shadow-sm transition-all duration-300 hover:shadow active:scale-98 text-sm"
-                    aria-label={`Call ${branch.title}`}
+                    href={branch.telHref}
+                    className="flex-1 flex items-center justify-center gap-1.5 bg-clinic-primary hover:bg-clinic-accent text-white font-medium py-2 px-3 rounded-lg shadow-sm transition-all duration-300 text-xs"
+                    aria-label={`Call ${branch.city}`}
                   >
-                    <IoCallOutline className="h-4 w-4" />
+                    <IoCallOutline className="h-3.5 w-3.5" />
                     <span>Call Now</span>
                   </a>
+                  <Link
+                    to={`/branches?branch=${branch.id}`}
+                    className="flex items-center justify-center gap-1.5 bg-white hover:bg-clinic-muted text-clinic-accent border border-gray-200 font-medium py-2 px-3 rounded-lg transition-all duration-300 text-xs"
+                    aria-label={`View ${branch.city} branch details and map`}
+                  >
+                    <MapPin className="h-3.5 w-3.5 text-clinic-primary" />
+                    <span>Details</span>
+                  </Link>
                 </div>
               </div>
             ))}

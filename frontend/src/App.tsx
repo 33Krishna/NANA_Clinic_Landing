@@ -11,6 +11,7 @@ import HearingAidTrial from "./pages/HearingAidTrial";
 import ChatBot from "./components/ChatBot";
 import BlogList from "./pages/BlogList";
 import BlogPost from "./pages/BlogPost";
+import Branches from "./pages/Branches";
 
 const queryClient = new QueryClient();
 
@@ -28,6 +29,7 @@ const App = () => (
           <Route path="/hearingAidTrial" element={<HearingAidTrial />} />
           <Route path="/blog" element={<BlogList />} />
           <Route path="/blog/:id" element={<BlogPost />} />
+          <Route path="/branches" element={<Branches />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>

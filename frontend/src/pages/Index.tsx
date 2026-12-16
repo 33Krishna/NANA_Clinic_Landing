@@ -15,6 +15,7 @@ import Schedule from '@/components/Schedule';
 import Services from '@/components/Services';
 import About from '@/components/About';
 import Testimonials from '@/components/Testimonials';
+import BranchLocator from '@/components/BranchLocator';
 
 const Index = () => {
   const location = useLocation();
@@ -71,6 +72,7 @@ const Index = () => {
       <About />
       <Testimonials />
       <Schedule />
+      <BranchLocator />
       <Footer />
       <ActionButtons />
       <Toaster />
