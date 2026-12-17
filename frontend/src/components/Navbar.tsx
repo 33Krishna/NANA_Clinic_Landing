@@ -53,25 +53,25 @@ const Navbar = () => {
 
   const locationOptions = [
     {
-      label: "Bhubaneswar Branch",
+      label: "Bhubaneswar",
       href: "/hearing-aid-clinic-bhubaneswar",
       subtitle: "Saheed Nagar, Bhubaneswar",
     },
     {
-      label: "Cuttack Location",
-      href: "/branches?branch=cuttack",
+      label: "Kataka",
+      href: "/hearing-aid-clinic-kataka",
       subtitle: "Mangalabag, Cuttack",
     },
     {
-      label: "Jajpur Location",
-      href: "/branches?branch=jajpur",
+      label: "Jajpur",
+      href: "/hearing-aid-clinic-jajpur",
       subtitle: "Duburi, Jajpur",
     },
   ];
 
   const navItems = [
     { name: "Home", href: "/", type: "route" },
-    { name: "Location", href: "/branches", type: "dropdown" },
+    { name: "Location", href: "/location", type: "dropdown" },
     { name: "Hearing Aid", href: "/hearingAidTrial", type: "route" },
     { name: "Blog", href: "/blog", type: "route" },
     { name: "Services", href: "#services", type: "hash" },
