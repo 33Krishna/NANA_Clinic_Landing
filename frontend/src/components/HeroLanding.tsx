@@ -36,7 +36,7 @@ const HeroLanding = () => {
         <div className="text-center max-w-5xl mx-auto mb-10 sm:mb-12 reveal">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 border border-clinic-primary/30 text-clinic-accent text-xs sm:text-sm font-semibold shadow-sm mb-5">
             <MapPin className="w-4 h-4 text-clinic-primary shrink-0" />
-            <span>Bhubaneswar &bull; Cuttack &bull; Jajpur</span>
+            <span>Bhubaneswar &bull; Kataka &bull; Jajpur</span>
           </div>
 
           <h1
@@ -51,7 +51,7 @@ const HeroLanding = () => {
               Best Hearing Aid Center in{" "}
               <span className="relative inline-block">
                 <span className="relative z-10">
-                  Bhubaneswar, Cuttack &amp; Jajpur
+                  Bhubaneswar, Kataka &amp; Jajpur
                 </span>
                 <span className="absolute bottom-1 left-0 w-full h-2.5 bg-clinic-primary/20 rounded-sm -z-0" />
               </span>

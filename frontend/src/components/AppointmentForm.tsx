@@ -529,7 +529,7 @@ const AppointmentForm = () => {
                     onFocus={() => handleInputFocus('address')}
                     required
                     className="w-full h-12 px-4 rounded-xl border-2 border-clinic-muted focus:border-clinic-primary focus:ring-2 focus:ring-clinic-primary/20 focus:outline-none bg-white text-clinic-accent placeholder:text-gray-400 transition-all duration-200"
-                    placeholder="Enter your location (e.g. Bhubaneswar, Cuttack, Jajpur)"
+                    placeholder="Enter your location (e.g. Bhubaneswar, Kataka, Jajpur)"
                   />
                 </div>
 
@@ -563,7 +563,7 @@ const AppointmentForm = () => {
                     isSubmitting ? "opacity-70 cursor-not-allowed" : ""
                   }`}
                 >
-                  {isSubmitting ? "Processing..." : "Book a Hearing Aid Trial!"}
+                  {isSubmitting ? "Processing..." : "Submit"}
                 </button>
 
                 <p className="flex items-center justify-center gap-1.5 text-xs text-gray-500 text-center pt-1">
