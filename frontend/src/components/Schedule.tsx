@@ -60,7 +60,7 @@ const Schedule = () => {
                       Working Hours
                     </h3>
                     <p className="text-gray-600">
-                      Monday - Saturday: 9:00 AM - 8:00 PM
+                      Monday - Saturday: 9:00 AM - 8:30 PM
                     </p>
                     <p className="text-gray-600">Sunday: Closed</p>
                   </div>

@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { FaFacebook, FaInstagram, FaYoutube } from "react-icons/fa";
+import { FaFacebook, FaInstagram, FaLinkedin, FaYoutube } from "react-icons/fa";
 import { FaXTwitter } from "react-icons/fa6";
 import { CiLocationOn } from "react-icons/ci";
 import { IoCallOutline, IoTimeOutline } from "react-icons/io5";
@@ -72,6 +72,16 @@ const Footer = () => {
               >
                 <FaYoutube className="w-6 h-6 text-red-500" />
               </a>
+              {/* LinkedIn */}
+              <a
+                href="https://www.linkedin.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn"
+                className="text-gray-600 hover:text-clinic-primary transition-colors"
+              >
+                <FaLinkedin className="w-6 h-6 text-blue-600" />
+              </a>
             </div>
           </div>
 
@@ -138,14 +148,7 @@ const Footer = () => {
               Services
             </h3>
             <ul className="space-y-3">
-              <li>
-                <Link
-                  to="/branches"
-                  className="text-gray-600 hover:text-clinic-primary transition-colors text-sm"
-                >
-                  Our Branches
-                </Link>
-              </li>
+              
               <li>
                 <a
                   href="/#services"
@@ -154,14 +157,7 @@ const Footer = () => {
                   Hearing Assessments
                 </a>
               </li>
-              <li>
-                <Link
-                  to="/branches"
-                  className="text-gray-600 hover:text-clinic-primary transition-colors text-sm"
-                >
-                  Our Branches
-                </Link>
-              </li>
+              
               <li>
                 <a
                   href="/#services"
@@ -170,14 +166,7 @@ const Footer = () => {
                   Hearing Aid trial & Fitting
                 </a>
               </li>
-              <li>
-                <Link
-                  to="/branches"
-                  className="text-gray-600 hover:text-clinic-primary transition-colors text-sm"
-                >
-                  Our Branches
-                </Link>
-              </li>
+              
               <li>
                 <a
                   href="/#services"
@@ -186,14 +175,7 @@ const Footer = () => {
                   Ear Wax Removal
                 </a>
               </li>
-              <li>
-                <Link
-                  to="/branches"
-                  className="text-gray-600 hover:text-clinic-primary transition-colors text-sm"
-                >
-                  Our Branches
-                </Link>
-              </li>
+              
               <li>
                 <a
                   href="/#services"
@@ -202,14 +184,7 @@ const Footer = () => {
                   Tinnitus Management
                 </a>
               </li>
-              <li>
-                <Link
-                  to="/branches"
-                  className="text-gray-600 hover:text-clinic-primary transition-colors text-sm"
-                >
-                  Our Branches
-                </Link>
-              </li>
+              
               <li>
                 <a
                   href="/#services"
@@ -218,14 +193,7 @@ const Footer = () => {
                   Speech Therapy
                 </a>
               </li>
-              <li>
-                <Link
-                  to="/branches"
-                  className="text-gray-600 hover:text-clinic-primary transition-colors text-sm"
-                >
-                  Our Branches
-                </Link>
-              </li>
+              
               <li>
                 <a
                   href="/#services"

@@ -26,22 +26,22 @@ const BrandSlider = () => {
         </div>
         <div className="grid grid-cols-2 gap-8 text-gray-500 sm:gap-12 md:grid-cols-3 lg:grid-cols-6 dark:text-gray-400">
             <a href="#" className="flex justify-center items-center">
-                <img src={Signia} alt="Signia Logo" />                        
+                <img src={Signia} alt="Signia digital hearing aids logo - NANA Speech & Hearing Clinic Bhubaneswar" />                        
             </a>
             <a href="#" className="flex justify-center items-center">
-                <img src={Phonak} alt="Phonak Logo" />                                                                 
+                <img src={Phonak} alt="Phonak hearing aids logo - NANA Speech & Hearing Clinic Bhubaneswar" />                                                                 
             </a>
             <a href="#" className="flex justify-center items-center">
-                <img src={ReSound} alt="ReSound Logo" />                                                                                   
+                <img src={ReSound} alt="ReSound Bluetooth hearing aids logo - NANA Speech & Hearing Clinic Odisha" />                                                                                   
             </a>
             <a href="#" className="flex justify-center items-center">
-                <img src={Unitron} alt="Unitron Logo" />                                                                                  
+                <img src={Unitron} alt="Unitron rechargeable hearing aids logo - NANA Speech & Hearing Clinic Cuttack" />                                                                                  
             </a>
             <a href="#" className="flex justify-center items-center">
-                <img src={Widex} alt="Widex Logo" />                                                                                    
+                <img src={Widex} alt="Widex hearing aids logo - NANA Speech & Hearing Clinic Jajpur" />                                                                                    
             </a>
             <a href="#" className="flex justify-center items-center">
-                <img src={Oticon} alt="Oticon Logo" />                                             
+                <img src={Oticon} alt="Oticon digital hearing aids logo - NANA Speech & Hearing Clinic Odisha" />                                             
             </a>
         </div>
     </div>

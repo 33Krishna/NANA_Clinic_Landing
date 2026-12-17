@@ -45,13 +45,6 @@ const Services = () => {
       ),
     },
     {
-      title: 'Occupational Therapy',
-      description: 'Expert care for all types of ear infections with personalized treatment plans.',
-      icon: (
-        <FaRegClock className="h-10 w-10 text-clinic-primary" />
-      ),
-    },
-    {
       title: 'Hearing Aid trial & Fitting',
       description: 'Customized hearing aid solutions with expert fitting and ongoing support.',
       icon: (
@@ -59,19 +52,28 @@ const Services = () => {
       ),
     },
     {
+      title: 'Speech Therapy',
+      description: 'Speech and voice therapy for articulation, fluency, language development, post-stroke speech recovery, and vocal strain led by Head Audiologist, Speech Therapist & Voice Specialist Dr. Prateek Nayak.',
+      icon: (
+        <LucideSpeech className="h-10 w-10 text-clinic-primary" />
+      ),
+    },
+    {
+      title: 'Occupational Therapy',
+      description: 'Child and adult occupational therapy supporting sensory integration, fine motor skills, daily living independence, and child development.',
+      icon: (
+        <FaRegClock className="h-10 w-10 text-clinic-primary" />
+      ),
+    },
+    
+    {
       title: 'Tinnitus Treatment',
       description: 'Specialized care for ringing in the ears with proven treatment protocols.',
       icon: (
         <CiFaceSmile className="h-10 w-10 text-clinic-primary" />
       ),
     },
-    {
-      title: 'Speech Therapy',
-      description: 'Diagnosis and treatment of vertigo and other balance-related conditions.',
-      icon: (
-        <LucideSpeech className="h-10 w-10 text-clinic-primary" />
-      ),
-    },
+    
     {
       title: 'Ear Wax Removal',
       description: 'Safe and gentle ear wax removal by experienced professionals.',

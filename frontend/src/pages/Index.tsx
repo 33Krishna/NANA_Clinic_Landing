@@ -5,6 +5,7 @@ import Navbar from '@/components/Navbar';
 import HeroLanding from '@/components/HeroLanding';
 import DiscountAndFeatures from '@/components/DiscountAndFeatures';
 import AppointmentForm from '@/components/AppointmentForm';
+import NearMeSection from '@/components/NearMeSection';
 import Footer from '@/components/Footer';
 import ActionButtons from '@/components/ActionButtons';
 import FacebookPixel from '@/components/FacebookPixel';
@@ -14,6 +15,7 @@ import BrandSlider from '@/components/BrandSlider';
 import Schedule from '@/components/Schedule';
 import Services from '@/components/Services';
 import About from '@/components/About';
+import DoctorSpotlight from '@/components/DoctorSpotlight';
 import Testimonials from '@/components/Testimonials';
 import BranchLocator from '@/components/BranchLocator';
 
@@ -65,11 +67,13 @@ const Index = () => {
       <HeroLanding />
       <DiscountAndFeatures />
       <AppointmentForm />
+      <NearMeSection />
       <BrandSlider />
       <ProcessCards />
       <HearingAidsTypes />
       <Services />
       <About />
+      <DoctorSpotlight />
       <Testimonials />
       <Schedule />
       <BranchLocator />

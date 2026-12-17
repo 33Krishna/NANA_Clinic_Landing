@@ -7,21 +7,19 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { blogs } from "@/data/blogs";
-import { Calendar, Clock, User, Search, ArrowRight } from "lucide-react";
+import { Calendar, Clock, Search, ArrowRight, X } from "lucide-react";
 
 const BlogList = () => {
   const [searchQuery, setSearchQuery] = useState("");
-  const [selectedCategory, setSelectedCategory] = useState("All");
-
-  const categories = ["All", "Hearing Health", "Technology", "Speech Care"];
 
   const filteredBlogs = blogs.filter((blog) => {
-    const matchesSearch =
-      blog.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      blog.excerpt.toLowerCase().includes(searchQuery.toLowerCase());
-    const matchesCategory =
-      selectedCategory === "All" || blog.category === selectedCategory;
-    return matchesSearch && matchesCategory;
+    const query = searchQuery.trim().toLowerCase();
+    if (!query) return true;
+    return (
+      blog.title.toLowerCase().includes(query) ||
+      blog.excerpt.toLowerCase().includes(query) ||
+      blog.category.toLowerCase().includes(query)
+    );
   });
 
   return (
@@ -29,10 +27,10 @@ const BlogList = () => {
       <Navbar />
 
       {/* Hero Section */}
-      <section className="pt-32 pb-12 px-4 sm:px-6 lg:px-8 bg-clinic-muted/30">
+      <section className="pt-32 pb-10 px-4 sm:px-6 lg:px-8 bg-clinic-muted/30">
         <div className="max-w-7xl mx-auto text-center">
           <span className="inline-block px-4 py-1.5 bg-clinic-muted text-clinic-primary rounded-full text-sm font-semibold mb-4 animate-fade-in">
-            Health Insights & Education
+            Health Insights &amp; Education
           </span>
           <h1 className="text-4xl md:text-5xl font-bold text-clinic-accent mb-4">
             Our <span className="text-clinic-primary">Medical Blog</span>
@@ -43,54 +41,45 @@ const BlogList = () => {
         </div>
       </section>
 
-      {/* Filter and Search Section */}
+      {/* Search Section */}
       <section className="py-8 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto flex flex-col md:flex-row gap-4 items-center justify-between">
-          {/* Categories */}
-          <div className="flex flex-wrap gap-2 justify-center">
-            {categories.map((category) => (
-              <button
-                key={category}
-                onClick={() => setSelectedCategory(category)}
-                className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 ${
-                  selectedCategory === category
-                    ? "bg-clinic-primary text-white shadow-md"
-                    : "bg-white text-clinic-accent border border-gray-200 hover:bg-clinic-muted"
-                }`}
-              >
-                {category}
-              </button>
-            ))}
-          </div>
-
-          {/* Search */}
-          <div className="relative w-full md:w-80">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
+        <div className="max-w-xl mx-auto">
+          <div className="relative w-full">
+            <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-clinic-primary" />
             <Input
               type="text"
               placeholder="Search articles..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="pl-10 pr-4 py-2 border-2 border-clinic-muted focus:border-clinic-primary focus:ring-clinic-primary rounded-full bg-white text-clinic-accent w-full"
+              className="pl-11 pr-10 py-6 border-2 border-clinic-muted focus:border-clinic-primary focus:ring-clinic-primary rounded-full bg-white text-clinic-accent shadow-sm w-full"
             />
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={() => setSearchQuery("")}
+                aria-label="Clear search"
+                className="absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-clinic-accent transition-colors"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            )}
           </div>
         </div>
       </section>
 
       {/* Blog Cards Grid */}
-      <main className="flex-grow py-8 px-4 sm:px-6 lg:px-8 pb-20">
+      <main className="flex-grow py-4 px-4 sm:px-6 lg:px-8 pb-20">
         <div className="max-w-7xl mx-auto">
           {filteredBlogs.length === 0 ? (
             <div className="text-center py-16 bg-white rounded-2xl border border-dashed border-gray-300 max-w-md mx-auto">
-              <p className="text-gray-500 text-lg font-medium mb-4">No articles found</p>
+              <p className="text-gray-500 text-lg font-medium mb-4">
+                No articles found
+              </p>
               <Button
-                onClick={() => {
-                  setSearchQuery("");
-                  setSelectedCategory("All");
-                }}
+                onClick={() => setSearchQuery("")}
                 className="bg-clinic-primary text-white hover:bg-clinic-accent rounded-full px-6"
               >
-                Reset Filters
+                Clear Search
               </Button>
             </div>
           ) : (
@@ -104,7 +93,7 @@ const BlogList = () => {
                   <div className="relative h-48 overflow-hidden bg-gray-100">
                     <img
                       src={blog.image}
-                      alt={blog.title}
+                      alt={blog.imageAlt || blog.title}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                       onError={(e) => {
                         const target = e.target as HTMLImageElement;
@@ -143,13 +132,7 @@ const BlogList = () => {
                     </div>
 
                     {/* Read More Link */}
-                    <div className="pt-6 border-t border-gray-100 mt-6 flex items-center justify-between">
-                      <div className="flex items-center gap-2">
-                        <div className="w-8 h-8 rounded-full bg-clinic-muted flex items-center justify-center">
-                          <User className="h-4 w-4 text-clinic-accent" />
-                        </div>
-                        <span className="text-xs font-medium text-gray-700">{blog.author}</span>
-                      </div>
+                    <div className="pt-5 border-t border-gray-100 mt-6 flex items-center justify-end">
                       <Link
                         to={`/blog/${blog.id}`}
                         className="inline-flex items-center text-sm font-semibold text-clinic-primary group-hover:text-clinic-accent transition-colors duration-300 gap-1.5"

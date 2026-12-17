@@ -94,9 +94,9 @@ const Testimonials = () => {
   };
 
   return (
-    <section id="testimonials" className="py-20 bg-clinic-secondary scroll-mt-20" ref={sectionRef}>
+    <section id="testimonials" className="py-8 bg-clinic-secondary scroll-mt-20" ref={sectionRef}>
       <div className="section-container">
-        <div className="text-center mb-16">
+        {/* <div className="text-center mb-16">
           <span className="inline-block px-4 py-1.5 bg-clinic-muted text-clinic-primary rounded-full text-sm font-medium reveal">Testimonials</span>
           <h2 className="text-3xl md:text-4xl font-bold text-clinic-accent mt-4 reveal" style={{ transitionDelay: '100ms' }}>
             What Our <span className="text-clinic-primary">Patients</span> Say
@@ -104,7 +104,7 @@ const Testimonials = () => {
           <p className="mt-4 max-w-2xl mx-auto text-gray-600 reveal" style={{ transitionDelay: '200ms' }}>
             Don't just take our word for it. Here's what our patients have to say about their experience with our ear clinic.
           </p>
-        </div>
+        </div> */}
 
         <div className="relative reveal" style={{ transitionDelay: '300ms' }}>
           {/* Navigation buttons */}
