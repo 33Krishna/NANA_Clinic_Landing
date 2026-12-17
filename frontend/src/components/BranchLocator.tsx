@@ -225,12 +225,20 @@ const BranchLocator = () => {
               </div>
             </div>
 
-            <div className="w-full h-[360px] sm:h-[420px] bg-gray-100">
+            <div className="w-full h-[380px] sm:h-[420px] bg-gray-100">
               <iframe
                 key={activeBranch.id}
                 title={`Google Map for ${activeBranch.name}`}
                 src={activeBranch.mapEmbedUrl}
-                className="w-full h-full border-0"
+                width="100%"
+                height="100%"
+                style={{
+                  border: 0,
+                  width: "100%",
+                  height: "100%",
+                  display: "block",
+                }}
+                className="w-full h-full min-h-[380px] sm:min-h-[420px]"
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
                 allowFullScreen

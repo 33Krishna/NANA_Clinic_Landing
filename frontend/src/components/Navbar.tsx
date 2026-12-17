@@ -1,11 +1,14 @@
-import React, { useState, useEffect } from "react";
-import { Menu, X } from "lucide-react";
+import React, { useState, useEffect, useRef } from "react";
+import { Menu, X, ChevronDown, MapPin } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [locationDropdownOpen, setLocationDropdownOpen] = useState(false);
+  const [mobileLocationOpen, setMobileLocationOpen] = useState(false);
+  const locationDropdownRef = useRef<HTMLDivElement>(null);
   const location = useLocation();
   const navigate = useNavigate();
 
@@ -18,9 +21,57 @@ const Navbar = () => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (
+        locationDropdownRef.current &&
+        !locationDropdownRef.current.contains(event.target as Node)
+      ) {
+        setLocationDropdownOpen(false);
+      }
+    };
+
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setLocationDropdownOpen(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+    document.addEventListener("keydown", handleEscape);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleEscape);
+    };
+  }, []);
+
+  useEffect(() => {
+    setLocationDropdownOpen(false);
+    setMobileLocationOpen(false);
+    setMobileMenuOpen(false);
+  }, [location.pathname, location.search]);
+
+  const locationOptions = [
+    {
+      label: "Bhubaneswar Branch",
+      href: "/hearing-aid-clinic-bhubaneswar",
+      subtitle: "Saheed Nagar, Bhubaneswar",
+    },
+    {
+      label: "Cuttack Location",
+      href: "/branches?branch=cuttack",
+      subtitle: "Mangalabag, Cuttack",
+    },
+    {
+      label: "Jajpur Location",
+      href: "/branches?branch=jajpur",
+      subtitle: "Duburi, Jajpur",
+    },
+  ];
+
   const navItems = [
     { name: "Home", href: "/", type: "route" },
-    { name: "Branches", href: "/branches", type: "route" },
+    { name: "Location", href: "/branches", type: "dropdown" },
     { name: "Hearing Aid", href: "/hearingAidTrial", type: "route" },
     { name: "Blog", href: "/blog", type: "route" },
     { name: "Services", href: "#services", type: "hash" },
@@ -81,9 +132,64 @@ const Navbar = () => {
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex md:space-x-5 lg:space-x-8">
+          <nav className="hidden md:flex md:items-center md:space-x-5 lg:space-x-8">
             {navItems.map((item) =>
-              item.type === "route" ? (
+              item.type === "dropdown" ? (
+                <div
+                  key={item.name}
+                  className="relative"
+                  ref={locationDropdownRef}
+                >
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setLocationDropdownOpen((prev) => !prev)
+                    }
+                    aria-expanded={locationDropdownOpen}
+                    aria-haspopup="true"
+                    className="inline-flex items-center gap-1 text-clinic-accent hover:text-clinic-primary font-medium transition-colors duration-300 focus:outline-none"
+                  >
+                    <span>{item.name}</span>
+                    <ChevronDown
+                      className={cn(
+                        "w-4 h-4 transition-transform duration-200",
+                        locationDropdownOpen && "rotate-180"
+                      )}
+                    />
+                  </button>
+
+                  {locationDropdownOpen && (
+                    <div className="absolute left-0 mt-3 w-64 rounded-2xl bg-white shadow-xl border border-gray-100 py-2 z-50 animate-fade-in">
+                      <div className="px-4 py-1.5 border-b border-gray-100 mb-1">
+                        <p className="text-[11px] font-semibold uppercase tracking-wider text-gray-400">
+                          Select Clinic Location
+                        </p>
+                      </div>
+                      {locationOptions.map((opt) => (
+                        <button
+                          key={opt.label}
+                          type="button"
+                          onClick={() => {
+                            setLocationDropdownOpen(false);
+                            navigate(opt.href);
+                          }}
+                          className="w-full text-left px-4 py-2.5 hover:bg-clinic-muted/60 transition-colors flex items-start gap-3 group"
+                        >
+                          <MapPin className="w-4 h-4 text-clinic-primary mt-0.5 flex-shrink-0" />
+                          <div>
+                            <div className="text-sm font-semibold text-clinic-accent group-hover:text-clinic-primary transition-colors">
+                              {opt.label}
+                            </div>
+                            <div className="text-xs text-gray-500">
+                              {opt.subtitle}
+                            </div>
+                          </div>
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              ) : item.type === "route" ? (
                 <Link
                   key={item.name}
                   to={item.href}
@@ -142,7 +248,43 @@ const Navbar = () => {
       >
         <div className="px-4 pt-2 pb-6 space-y-4">
           {navItems.map((item) =>
-            item.type === "route" ? (
+            item.type === "dropdown" ? (
+              <div key={item.name} className="space-y-1">
+                <button
+                  type="button"
+                  onClick={() => setMobileLocationOpen((prev) => !prev)}
+                  aria-expanded={mobileLocationOpen}
+                  className="w-full flex items-center justify-between py-2 text-clinic-accent hover:text-clinic-primary font-medium"
+                >
+                  <span>{item.name}</span>
+                  <ChevronDown
+                    className={cn(
+                      "w-4 h-4 transition-transform duration-200",
+                      mobileLocationOpen && "rotate-180"
+                    )}
+                  />
+                </button>
+                {mobileLocationOpen && (
+                  <div className="pl-3 space-y-1.5 border-l-2 border-clinic-primary/40">
+                    {locationOptions.map((opt) => (
+                      <button
+                        key={opt.label}
+                        type="button"
+                        onClick={() => {
+                          setMobileMenuOpen(false);
+                          setMobileLocationOpen(false);
+                          navigate(opt.href);
+                        }}
+                        className="w-full text-left py-1.5 px-2 rounded-lg text-sm text-clinic-accent hover:bg-clinic-muted/60 hover:text-clinic-primary font-medium flex items-center gap-2"
+                      >
+                        <MapPin className="w-3.5 h-3.5 text-clinic-primary flex-shrink-0" />
+                        <span>{opt.label}</span>
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+            ) : item.type === "route" ? (
               <Link
                 key={item.name}
                 to={item.href}

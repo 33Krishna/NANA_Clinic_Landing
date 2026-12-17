@@ -338,7 +338,7 @@ const Footer = () => {
                     <span>Call Now</span>
                   </a>
                   <Link
-                    to={`/branches?branch=${branch.id}`}
+                    to={branch.pageSlug}
                     className="flex items-center justify-center gap-1.5 bg-white hover:bg-clinic-muted text-clinic-accent border border-gray-200 font-medium py-2 px-3 rounded-lg transition-all duration-300 text-xs"
                     aria-label={`View ${branch.city} branch details and map`}
                   >

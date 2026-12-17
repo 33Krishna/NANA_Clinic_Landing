@@ -7,6 +7,7 @@ export interface BranchData {
   id: "bhubaneswar" | "cuttack" | "jajpur";
   city: string;
   name: string;
+  pageSlug: string;
   badge: string;
   regionServed: string;
   landmark: string;
@@ -18,6 +19,8 @@ export interface BranchData {
   hours: string;
   weekendHours: string;
   leadSpecialist: string;
+  heroImage: string;
+  heroImageAlt: string;
   shortDescription: string;
   workSummary: string;
   workHighlights: BranchServiceWork[];
@@ -33,61 +36,66 @@ export const branchesData: BranchData[] = [
     id: "bhubaneswar",
     city: "Bhubaneswar",
     name: "NANA Speech & Hearing Clinic — Bhubaneswar",
-    badge: "Capital Flagship Center",
-    regionServed: "Khordha, Puri & Central Bhubaneswar",
+    pageSlug: "/hearing-aid-clinic-bhubaneswar",
+    badge: "Main Branch",
+    regionServed: "Saheed Nagar, Nayapalli, Jaydev Vihar, Patia & Bhubaneswar",
     landmark: "In front of Maharshi College, Saheed Nagar",
     address:
       "1st Floor, 772, Infront of Maharshi College, Saheed Nagar, Bhubaneswar, Odisha 751007",
     phone: "+91 720 545 4269",
     telHref: "tel:+917205454269",
     whatsappHref: `https://wa.me/917205454269?text=${encodeURIComponent(
-      "Hello, I would like to book an appointment at the Bhubaneswar (Saheed Nagar) branch."
+      "Hello, I would like to book an appointment at the Bhubaneswar branch."
     )}`,
     email: CLINIC_EMAIL,
     hours: "Mon - Sat: 9:00 AM - 8:00 PM",
     weekendHours: "Sunday: Closed",
-    leadSpecialist: "Dr. Alok Kumar — Senior Clinical Audiologist",
+    leadSpecialist: "Dr. Prateek Nayak — Head Audiologist & Speech Specialist",
+    heroImage: "/images/form-picture.jpg",
+    heroImageAlt:
+      "Audiologist at NANA Speech & Hearing Clinic in Saheed Nagar, Bhubaneswar",
     shortDescription:
-      "Full-spectrum audiology diagnostics, rechargeable invisible hearing aid trials, and pediatric speech therapy in the heart of Saheed Nagar.",
+      "Main branch opposite Maharshi College, Saheed Nagar—offering PTA, BERA & OAE diagnostics, digital/invisible hearing aid trials, and speech & voice therapy since 2018.",
     workSummary:
-      "Our Bhubaneswar center serves as the flagship diagnostic and rehabilitation hub in the state capital. Equipped with an acoustic soundproof testing booth and real-ear measurement systems, the team handles complex hearing loss evaluations, Bluetooth & IIC digital hearing aid fittings, and structured pediatric speech & occupational therapy programs.",
+      "Led by Dr. Prateek Nayak (Head Audiologist & Speech Specialist), our Main Branch in Saheed Nagar, Bhubaneswar has been serving Odisha since 2018. Conveniently located in front of Maharshi College, we provide complete diagnostic audiology, digital and invisible (CIC/IIC, RIC, BTE) hearing aid trials and fittings, repair & fine-tuning, ear wax removal, tinnitus management, speech & voice therapy, plus home visits across Saheed Nagar, Nayapalli, Jaydev Vihar, and Patia.",
     workHighlights: [
       {
-        title: "Comprehensive Diagnostic Audiology",
+        title: "PTA, Tympanometry, OAE, BERA & Newborn Screening",
         description:
-          "Pure Tone Audiometry (PTA), Tympanometry, OAE newborn screening, and BERA testing in a calibrated soundproof cabin.",
+          "Complete hearing evaluations including Pure Tone Audiometry (PTA), Tympanometry, OAE, BERA, and newborn hearing screenings in a soundproof setup.",
       },
       {
-        title: "Premium Hearing Aid Trial & Fitting",
+        title: "Hearing Aid Trial, Fitting, Repair & Fine-Tuning",
         description:
-          "Live trials and digital programming for Signia, Phonak, Oticon, ReSound, and Starkey invisible and rechargeable models.",
+          "Free consultations and trials for digital, rechargeable, Bluetooth, and invisible (CIC/IIC, RIC, BTE) hearing aids, plus servicing and fine-tuning.",
       },
       {
-        title: "Pediatric Speech & Language Therapy",
+        title: "Pediatric & Adult Speech & Voice Therapy",
         description:
-          "Early-intervention speech therapy, articulation training, and fluency care for children with speech delays or stammering.",
+          "Personalized speech, language, articulation, and voice rehabilitation for children and adults by our specialist team.",
       },
       {
-        title: "Tinnitus & Micro-Suction Ear Care",
+        title: "Tinnitus Care, Wax Removal & Home Visits",
         description:
-          "Evidence-based tinnitus masking therapy and gentle, safe ear wax removal under clinical supervision.",
+          "Gentle ear wax removal, tinnitus management, and home visits across Saheed Nagar, Nayapalli, Jaydev Vihar, Patia, and Bhubaneswar.",
       },
     ],
     facilities: [
       "Soundproof Audiometry Booth",
-      "Real-Ear Measurement Lab",
-      "Child-Friendly Therapy Rooms",
-      "Same-Day Hearing Aid Programming",
+      "Free Hearing Aid Consultation",
+      "Repair & Fine-Tuning Desk",
+      "Home Visits Available",
     ],
     mapEmbedUrl:
-      "https://maps.google.com/maps?q=Saheed%20Nagar%20Bhubaneswar%20Odisha%20751007&t=&z=15&ie=UTF8&iwloc=&output=embed",
+      "https://maps.google.com/maps?q=NANA%20Speech%20%26%20Hearing%20Clinic%2C%20Saheed%20Nagar%2C%20Bhubaneswar%2C%20Odisha%20751007&t=&z=16&ie=UTF8&iwloc=&output=embed",
     mapDirectionsUrl:
-      "https://www.google.com/maps/search/?api=1&query=1st+Floor+772+Infront+of+Maharshi+College+Saheed+Nagar+Bhubaneswar+Odisha+751007",
+      "https://www.google.com/maps/search/?api=1&query=NANA+Speech+%26+Hearing+Clinic+1st+Floor+772+Infront+of+Maharshi+College+Saheed+Nagar+Bhubaneswar+Odisha+751007",
   },
   {
     id: "cuttack",
     city: "Cuttack",
     name: "NANA Speech & Hearing Clinic — Cuttack",
+    pageSlug: "/branches?branch=cuttack",
     badge: "Medical Hub Center",
     regionServed: "Cuttack City, SCB Medical Belt & Jagatsinghpur",
     landmark: "Near UCO Bank ATM, Kathagola Road, Mangalabag",
@@ -102,6 +110,9 @@ export const branchesData: BranchData[] = [
     hours: "Mon - Sat: 9:00 AM - 8:00 PM",
     weekendHours: "Sunday: Closed",
     leadSpecialist: "Dr. Smruti Rekha — Hearing Aid & Speech Specialist",
+    heroImage: "/images/treating-a-patient.jpg",
+    heroImageAlt:
+      "Audiologist conducting a hearing test at NANA Hearing Clinic in Cuttack",
     shortDescription:
       "Located in Cuttack's Mangalabag medical corridor for ENT-referred audiometry, voice rehabilitation, and custom ear mold fittings.",
     workSummary:
@@ -143,6 +154,7 @@ export const branchesData: BranchData[] = [
     id: "jajpur",
     city: "Jajpur",
     name: "NANA Speech & Hearing Clinic — Jajpur",
+    pageSlug: "/branches?branch=jajpur",
     badge: "Regional & Industrial Care",
     regionServed: "Duburi, Kalinganagar, Jajpur Road & Dhenkanal Border",
     landmark: "Laxmi Bhandar, Near Bharat Petrol Pump, Duburi Rd",
@@ -157,6 +169,9 @@ export const branchesData: BranchData[] = [
     hours: "Mon - Sat: 9:00 AM - 8:00 PM",
     weekendHours: "Sunday: Closed",
     leadSpecialist: "Sarah Jenkins, SLP & Audiology Care Team",
+    heroImage: "/images/treating-a-patient-3.jpg",
+    heroImageAlt:
+      "Speech and hearing care consultation at NANA Clinic in Jajpur",
     shortDescription:
       "Accessible ear healthcare, occupational noise-induced hearing screening, and family hearing aid support in Duburi, Jajpur.",
     workSummary:

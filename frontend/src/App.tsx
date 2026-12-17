@@ -12,6 +12,7 @@ import ChatBot from "./components/ChatBot";
 import BlogList from "./pages/BlogList";
 import BlogPost from "./pages/BlogPost";
 import Branches from "./pages/Branches";
+import BhubaneswarBranch from "./pages/BhubaneswarBranch";
 
 const queryClient = new QueryClient();
 
@@ -30,6 +31,10 @@ const App = () => (
           <Route path="/blog" element={<BlogList />} />
           <Route path="/blog/:id" element={<BlogPost />} />
           <Route path="/branches" element={<Branches />} />
+          <Route
+            path="/hearing-aid-clinic-bhubaneswar"
+            element={<BhubaneswarBranch />}
+          />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>
