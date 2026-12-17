@@ -82,27 +82,26 @@ const BhubaneswarBranch = () => {
                 <p>
                   Since 2018, we have offered{" "}
                   <strong className="font-semibold text-clinic-accent">
-                    Pure Tone Audiometry (PTA), Tympanometry, OAE, BERA, and
+                    Pure Tone Audiometry (PTA), Tympanometry (impedance) and
                     newborn hearing screenings
                   </strong>{" "}
                   alongside{" "}
                   <strong className="font-semibold text-clinic-accent">
-                    digital, rechargeable, Bluetooth, and invisible (CIC/IIC,
+                    digital hearing aid, rechargeable hearing aid, Bluetooth hearing aid, and invisible (CIC/IIC,
                     RIC, BTE) hearing aid trials and fittings
                   </strong>
                   . We also provide hearing aid repair, fine-tuning, ear wax
-                  removal, tinnitus management, and pediatric/adult speech &amp;
-                  voice therapy.
+                  removal, tinnitus management, child speech therapy,
+                  adult voice therapy &amp; occupational therapy.
                 </p>
 
                 <p>
                   <strong className="font-semibold text-clinic-accent">
-                    Home visits and free hearing aid consultations
+                    Home visits and free hearing aid trial
                   </strong>{" "}
                   are available across{" "}
                   <strong className="font-semibold text-clinic-accent">
-                    Saheed Nagar, Nayapalli, Jaydev Vihar, Patia, and
-                    Bhubaneswar
+                    Saheed Nagar, Bhubaneswar
                   </strong>
                   , proudly serving Odisha across Bhubaneswar, Cuttack, and
                   Jajpur. For appointment booking, call{" "}

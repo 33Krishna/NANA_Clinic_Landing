@@ -34,10 +34,10 @@ const BranchDetailCard: React.FC<BranchDetailCardProps> = ({ branch }) => {
             <span className="px-3 py-1 rounded-full bg-clinic-primary/25 text-clinic-muted text-xs font-semibold border border-clinic-primary/40">
               {branch.badge}
             </span>
-            <span className="text-xs text-gray-200 flex items-center gap-1">
+            {/* <span className="text-xs text-gray-200 flex items-center gap-1">
               <Building2 className="w-3.5 h-3.5 text-clinic-primary" />
               Covers {branch.regionServed}
-            </span>
+            </span> */}
           </div>
           <h2 className="text-2xl sm:text-3xl font-bold text-white">
             {branch.name}

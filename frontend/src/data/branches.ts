@@ -57,12 +57,12 @@ export const branchesData: BranchData[] = [
     shortDescription:
       "Main branch opposite Maharshi College, Saheed Nagar—offering PTA, BERA & OAE diagnostics, digital/invisible hearing aid trials, and speech & voice therapy since 2018.",
     workSummary:
-      "Led by Dr. Prateek Nayak (Head Audiologist & Speech Specialist), our Main Branch in Saheed Nagar, Bhubaneswar has been serving Odisha since 2018. Conveniently located in front of Maharshi College, we provide complete diagnostic audiology, digital and invisible (CIC/IIC, RIC, BTE) hearing aid trials and fittings, repair & fine-tuning, ear wax removal, tinnitus management, speech & voice therapy, plus home visits across Saheed Nagar, Nayapalli, Jaydev Vihar, and Patia.",
+      "Led by Dr. Prateek Nayak (Head Audiologist & Speech Specialist), our Main Branch in Saheed Nagar, Bhubaneswar has been serving Odisha since 2018. Conveniently located in front of Maharshi College, we provide complete diagnostic audiology, digital and invisible (CIC/IIC, RIC, BTE) hearing aid trials and fittings, repair & fine-tuning, ear wax removal, tinnitus management, speech & voice therapy, plus home visits across Bhubaneswar.",
     workHighlights: [
       {
-        title: "PTA, Tympanometry, OAE, BERA & Newborn Screening",
+        title: "PTA, Tympanometry & Newborn Hearing Screening",
         description:
-          "Complete hearing evaluations including Pure Tone Audiometry (PTA), Tympanometry, OAE, BERA, and newborn hearing screenings in a soundproof setup.",
+          "Complete hearing evaluations including Pure Tone Audiometry (PTA), Tympanometry, and newborn hearing screenings in a soundproof setup.",
       },
       {
         title: "Hearing Aid Trial, Fitting, Repair & Fine-Tuning",
@@ -70,21 +70,26 @@ export const branchesData: BranchData[] = [
           "Free consultations and trials for digital, rechargeable, Bluetooth, and invisible (CIC/IIC, RIC, BTE) hearing aids, plus servicing and fine-tuning.",
       },
       {
-        title: "Pediatric & Adult Speech & Voice Therapy",
+        title: "Child & Adult Speech & Voice Therapy",
         description:
           "Personalized speech, language, articulation, and voice rehabilitation for children and adults by our specialist team.",
       },
       {
-        title: "Tinnitus Care, Wax Removal & Home Visits",
+        title: "Tinnitus Care, Ear Wax Removal & Home visits",
         description:
-          "Gentle ear wax removal, tinnitus management, and home visits across Saheed Nagar, Nayapalli, Jaydev Vihar, Patia, and Bhubaneswar.",
+          "Gentle ear wax removal, tinnitus management, and home visits across Bhubaneswar.",
+      },
+      {
+        title: "Occupational Therapy",
+        description:
+          "Helping people of all ages build, regain, or adapt the skills they need for everyday living, work, school, and independence after injury, illness, disability, or life changes.",
       },
     ],
     facilities: [
-      "Soundproof Audiometry Booth",
-      "Free Hearing Aid Consultation",
-      "Repair & Fine-Tuning Desk",
-      "Home Visits Available",
+      // "Soundproof Audiometry Booth",
+      // "Free Hearing Aid Consultation",
+      // "Repair & Fine-Tuning Desk",
+      // "Home Visits Available",
     ],
     mapEmbedUrl:
       "https://maps.google.com/maps?q=NANA%20Speech%20%26%20Hearing%20Clinic%2C%20Saheed%20Nagar%2C%20Bhubaneswar%2C%20Odisha%20751007&t=&z=16&ie=UTF8&iwloc=&output=embed",
