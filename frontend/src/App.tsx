@@ -13,6 +13,8 @@ import BlogList from "./pages/BlogList";
 import BlogPost from "./pages/BlogPost";
 import Branches from "./pages/Branches";
 import BhubaneswarBranch from "./pages/BhubaneswarBranch";
+import CuttackBranch from "./pages/CuttackBranch";
+import JajpurBranch from "./pages/JajpurBranch";
 
 const queryClient = new QueryClient();
 
@@ -34,6 +36,18 @@ const App = () => (
           <Route
             path="/hearing-aid-clinic-bhubaneswar"
             element={<BhubaneswarBranch />}
+          />
+          <Route
+            path="/hearing-aid-clinic-kataka"
+            element={<CuttackBranch />}
+          />
+          <Route
+            path="/hearing-aid-clinic-cuttack"
+            element={<CuttackBranch />}
+          />
+          <Route
+            path="/hearing-aid-clinic-jajpur"
+            element={<JajpurBranch />}
           />
           <Route path="*" element={<NotFound />} />
         </Routes>

@@ -4,7 +4,7 @@ export interface BranchServiceWork {
 }
 
 export interface BranchData {
-  id: "bhubaneswar" | "cuttack" | "jajpur";
+  id: "bhubaneswar" | "kataka" | "jajpur";
   city: string;
   name: string;
   pageSlug: string;
@@ -48,8 +48,8 @@ export const branchesData: BranchData[] = [
       "Hello, I would like to book an appointment at the Bhubaneswar branch."
     )}`,
     email: CLINIC_EMAIL,
-    hours: "Mon - Sat: 9:00 AM - 8:00 PM",
-    weekendHours: "Sunday: Closed",
+    hours: "Mon - Sat: 9:00 AM - 7:30 PM",
+    weekendHours: "Sunday: 10:00 AM - 1:00 PM",
     leadSpecialist: "Dr. Prateek Nayak — Head Audiologist & Speech Specialist",
     heroImage: "/images/form-picture.jpg",
     heroImageAlt:
@@ -85,133 +85,128 @@ export const branchesData: BranchData[] = [
           "Helping people of all ages build, regain, or adapt the skills they need for everyday living, work, school, and independence after injury, illness, disability, or life changes.",
       },
     ],
-    facilities: [
-      // "Soundproof Audiometry Booth",
-      // "Free Hearing Aid Consultation",
-      // "Repair & Fine-Tuning Desk",
-      // "Home Visits Available",
-    ],
+    facilities: [],
     mapEmbedUrl:
       "https://maps.google.com/maps?q=NANA%20Speech%20%26%20Hearing%20Clinic%2C%20Saheed%20Nagar%2C%20Bhubaneswar%2C%20Odisha%20751007&t=&z=16&ie=UTF8&iwloc=&output=embed",
     mapDirectionsUrl:
       "https://www.google.com/maps/search/?api=1&query=NANA+Speech+%26+Hearing+Clinic+1st+Floor+772+Infront+of+Maharshi+College+Saheed+Nagar+Bhubaneswar+Odisha+751007",
   },
   {
-    id: "cuttack",
-    city: "Cuttack",
-    name: "NANA Speech & Hearing Clinic — Cuttack",
-    pageSlug: "/branches?branch=cuttack",
-    badge: "Medical Hub Center",
-    regionServed: "Cuttack City, SCB Medical Belt & Jagatsinghpur",
+    id: "kataka",
+    city: "Kataka",
+    name: "NANA Speech & Hearing Clinic — Kataka",
+    pageSlug: "/hearing-aid-clinic-kataka",
+    badge: "Kataka Branch",
+    regionServed: "Mangalabag, Buxi Bazar, Badambadi, SCB Belt & Kataka",
     landmark: "Near UCO Bank ATM, Kathagola Road, Mangalabag",
     address:
-      "1st floor, Near UCO Bank ATM, Kathagola road, Mangalabag, Cuttack, Odisha 753001",
+      "1st floor, Near UCO Bank ATM, Kathagola road, Mangalabag, Kataka, Odisha 753001",
     phone: "+91 720 545 4269",
     telHref: "tel:+917205454269",
     whatsappHref: `https://wa.me/917205454269?text=${encodeURIComponent(
-      "Hello, I would like to book an appointment at the Cuttack (Mangalabag) branch."
+      "Hello, I would like to book an appointment at the Kataka branch."
     )}`,
     email: CLINIC_EMAIL,
-    hours: "Mon - Sat: 9:00 AM - 8:00 PM",
-    weekendHours: "Sunday: Closed",
-    leadSpecialist: "Dr. Smruti Rekha — Hearing Aid & Speech Specialist",
-    heroImage: "/images/treating-a-patient.jpg",
+    hours: "Mon - Sat: 9:30 AM - 6:30 PM",
+    weekendHours: "Sunday: 10:00 AM - 1:00 PM",
+    leadSpecialist: "Dr. Prateek Nayak — Head Audiologist & Speech Specialist",
+    heroImage: "/images/form-picture.jpg",
     heroImageAlt:
-      "Audiologist conducting a hearing test at NANA Hearing Clinic in Cuttack",
+      "Audiologist at NANA Speech & Hearing Clinic in Mangalabag, Kataka",
     shortDescription:
-      "Located in Cuttack's Mangalabag medical corridor for ENT-referred audiometry, voice rehabilitation, and custom ear mold fittings.",
+      "Kataka branch near UCO Bank ATM, Kathagola Road, Mangalabag—offering PTA, Tympanometry & newborn screening, digital/invisible hearing aid trials, and speech & voice therapy since 2018.",
     workSummary:
-      "Positioned steps away from Cuttack's major medical corridor in Mangalabag, our Cuttack clinic partners closely with ENT specialists and families across the Silver City. The center focuses on post-medical hearing rehabilitation, custom ear-mold fabrication, senior citizen hearing care, and occupational & voice therapy.",
+      "Led by Dr. Prateek Nayak (Head Audiologist & Speech Specialist), our Kataka branch in Mangalabag has been serving Odisha since 2018. Conveniently located on Kathagola Road near UCO Bank ATM, we provide complete diagnostic audiology, digital and invisible (CIC/IIC, RIC, BTE) hearing aid trials and fittings, repair & fine-tuning, ear wax removal, tinnitus management, speech & voice therapy, plus home visits across Kataka.",
     workHighlights: [
       {
-        title: "ENT Referral Audiometry & Impedance",
+        title: "PTA, Tympanometry & Newborn Hearing Screening",
         description:
-          "Rapid middle-ear analysis, air/bone conduction audiometry, and speech discrimination testing for medical referrals.",
+          "Complete hearing evaluations including Pure Tone Audiometry (PTA), Tympanometry, and newborn hearing screenings in a soundproof setup.",
       },
       {
-        title: "Custom Ear Molds & Senior Hearing Care",
+        title: "Hearing Aid Trial, Fitting, Repair & Fine-Tuning",
         description:
-          "Precision ear impressions, BTE/RIC/CIC hearing aid personalization, and ongoing fine-tuning for older adults.",
+          "Free consultations and trials for digital, rechargeable, Bluetooth, and invisible (CIC/IIC, RIC, BTE) hearing aids, plus servicing and fine-tuning.",
       },
       {
-        title: "Voice & Neuro-Speech Rehabilitation",
+        title: "Child & Adult Speech & Voice Therapy",
         description:
-          "Post-stroke aphasia therapy, vocal cord strain recovery, and swallowing/communication support for adults.",
+          "Personalized speech, language, articulation, and voice rehabilitation for children and adults by our specialist team.",
       },
       {
-        title: "Occupational & Sensory Therapy",
+        title: "Tinnitus Care, Ear Wax Removal & Home visits",
         description:
-          "Structured sensory integration and developmental support programs tailored for young learners.",
+          "Gentle ear wax removal, tinnitus management, and home visits across Kataka.",
+      },
+      {
+        title: "Occupational Therapy",
+        description:
+          "Helping people of all ages build, regain, or adapt the skills they need for everyday living, work, school, and independence after injury, illness, disability, or life changes.",
       },
     ],
-    facilities: [
-      "Custom Ear-Mold Impression Unit",
-      "Hearing Aid Repair & Servicing Desk",
-      "Voice & Speech Therapy Suite",
-      "Senior-Accessible Consultation Area",
-    ],
+    facilities: [],
     mapEmbedUrl:
-      "https://maps.google.com/maps?q=Mangalabag%20Kathagola%20Road%20Cuttack%20Odisha%20753001&t=&z=15&ie=UTF8&iwloc=&output=embed",
+      "https://maps.google.com/maps?q=NANA%20Speech%20%26%20Hearing%20Clinic%2C%20Kathagola%20Road%2C%20Mangalabag%2C%20Cuttack%2C%20Odisha%20753001&t=&z=16&ie=UTF8&iwloc=&output=embed",
     mapDirectionsUrl:
-      "https://www.google.com/maps/search/?api=1&query=Kathagola+Road+Near+UCO+Bank+ATM+Mangalabag+Cuttack+Odisha+753001",
+      "https://www.google.com/maps/search/?api=1&query=NANA+Speech+%26+Hearing+Clinic+Kathagola+Road+Near+UCO+Bank+ATM+Mangalabag+Cuttack+Odisha+753001",
   },
   {
     id: "jajpur",
     city: "Jajpur",
     name: "NANA Speech & Hearing Clinic — Jajpur",
-    pageSlug: "/branches?branch=jajpur",
-    badge: "Regional & Industrial Care",
-    regionServed: "Duburi, Kalinganagar, Jajpur Road & Dhenkanal Border",
+    pageSlug: "/hearing-aid-clinic-jajpur",
+    badge: "Jajpur Branch",
+    regionServed: "Duburi, Kalinganagar, Jajpur Road, Danagadi & Jajpur",
     landmark: "Laxmi Bhandar, Near Bharat Petrol Pump, Duburi Rd",
     address:
       "Laxmi Bhandar, Duburi Rd, Near Bharat petrol pump, Duburi, Jajpur, Odisha 755026",
     phone: "+91 720 545 4269",
     telHref: "tel:+917205454269",
     whatsappHref: `https://wa.me/917205454269?text=${encodeURIComponent(
-      "Hello, I would like to book an appointment at the Jajpur (Duburi) branch."
+      "Hello, I would like to book an appointment at the Jajpur branch."
     )}`,
     email: CLINIC_EMAIL,
-    hours: "Mon - Sat: 9:00 AM - 8:00 PM",
+    hours: "Mon - Sat: 10:00 AM - 6:00 PM",
     weekendHours: "Sunday: Closed",
-    leadSpecialist: "Sarah Jenkins, SLP & Audiology Care Team",
-    heroImage: "/images/treating-a-patient-3.jpg",
+    leadSpecialist: "Dr. Prateek Nayak — Head Audiologist & Speech Specialist",
+    heroImage: "/images/form-picture.jpg",
     heroImageAlt:
-      "Speech and hearing care consultation at NANA Clinic in Jajpur",
+      "Audiologist at NANA Speech & Hearing Clinic in Duburi, Jajpur",
     shortDescription:
-      "Accessible ear healthcare, occupational noise-induced hearing screening, and family hearing aid support in Duburi, Jajpur.",
+      "Jajpur branch at Laxmi Bhandar, Duburi Rd near Bharat Petrol Pump—offering PTA, Tympanometry & newborn screening, digital/invisible hearing aid trials, and speech & voice therapy since 2018.",
     workSummary:
-      "Bringing specialized audiology and speech care closer to North Odisha and the Kalinganagar industrial belt, our Duburi (Jajpur) branch eliminates the need to travel hours for quality ear care. The team conducts industrial noise-induced hearing loss checks, free hearing aid trials, ear hygiene care, and community speech therapy.",
+      "Led by Dr. Prateek Nayak (Head Audiologist & Speech Specialist), our Jajpur branch in Duburi has been serving Odisha since 2018. Conveniently located at Laxmi Bhandar, Duburi Rd near Bharat Petrol Pump, we provide complete diagnostic audiology, digital and invisible (CIC/IIC, RIC, BTE) hearing aid trials and fittings, repair & fine-tuning, ear wax removal, tinnitus management, speech & voice therapy, plus home visits across Jajpur.",
     workHighlights: [
       {
-        title: "Industrial & Noise-Induced Hearing Screening",
+        title: "PTA, Tympanometry & Newborn Hearing Screening",
         description:
-          "Baseline and periodic hearing evaluations for industrial workers and residents exposed to high ambient noise.",
+          "Complete hearing evaluations including Pure Tone Audiometry (PTA), Tympanometry, and newborn hearing screenings in a soundproof setup.",
       },
       {
-        title: "Digital Hearing Aid Trials & Battery Support",
+        title: "Hearing Aid Trial, Fitting, Repair & Fine-Tuning",
         description:
-          "On-site trials of affordable and rechargeable digital hearing aids along with regular maintenance and batteries.",
+          "Free consultations and trials for digital, rechargeable, Bluetooth, and invisible (CIC/IIC, RIC, BTE) hearing aids, plus servicing and fine-tuning.",
       },
       {
-        title: "Safe Ear Wax Removal & Ear Checkups",
+        title: "Child & Adult Speech & Voice Therapy",
         description:
-          "Hygienic otoscopy examination and gentle wax removal for children, adults, and elderly patients.",
+          "Personalized speech, language, articulation, and voice rehabilitation for children and adults by our specialist team.",
       },
       {
-        title: "Family Speech & Developmental Guidance",
+        title: "Tinnitus Care, Ear Wax Removal & Home visits",
         description:
-          "Speech milestone evaluations, parent coaching, and regular therapy follow-ups closer to home.",
+          "Gentle ear wax removal, tinnitus management, and home visits across Jajpur.",
+      },
+      {
+        title: "Occupational Therapy",
+        description:
+          "Helping people of all ages build, regain, or adapt the skills they need for everyday living, work, school, and independence after injury, illness, disability, or life changes.",
       },
     ],
-    facilities: [
-      "Portable & Cabin Audiometry",
-      "Hearing Aid Trial & Battery Counter",
-      "Video Otoscopy Ear Checkup",
-      "Community Outreach & Follow-up Desk",
-    ],
+    facilities: [],
     mapEmbedUrl:
-      "https://maps.google.com/maps?q=Duburi%20Jajpur%20Odisha%20755026&t=&z=14&ie=UTF8&iwloc=&output=embed",
+      "https://maps.google.com/maps?q=NANA%20Speech%20%26%20Hearing%20Clinic%2C%20Duburi%20Rd%2C%20Duburi%2C%20Jajpur%2C%20Odisha%20755026&t=&z=15&ie=UTF8&iwloc=&output=embed",
     mapDirectionsUrl:
-      "https://www.google.com/maps/search/?api=1&query=Laxmi+Bhandar+Duburi+Rd+Near+Bharat+petrol+pump+Duburi+Jajpur+Odisha+755026",
+      "https://www.google.com/maps/search/?api=1&query=NANA+Speech+%26+Hearing+Clinic+Laxmi+Bhandar+Duburi+Rd+Near+Bharat+petrol+pump+Duburi+Jajpur+Odisha+755026",
   },
 ];

@@ -53,7 +53,7 @@ const BranchLocator = () => {
             </h2>
             <p className="text-gray-600 mt-2 max-w-2xl">
               Choose your nearest NANA Speech &amp; Hearing Clinic in
-              Bhubaneswar, Cuttack, or Jajpur to call directly or view the
+              Bhubaneswar, Kataka, or Jajpur to call directly or view the
               embedded location map.
             </p>
           </div>

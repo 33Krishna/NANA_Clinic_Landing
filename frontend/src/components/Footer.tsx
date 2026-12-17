@@ -280,7 +280,7 @@ const Footer = () => {
                 Branch Directory
               </h3>
               <p className="text-gray-600 text-sm mt-1">
-                Bhubaneswar, Cuttack &amp; Jajpur — serving patients across Odisha
+                Bhubaneswar, Kataka &amp; Jajpur — serving patients across Odisha
               </p>
             </div>
             <Link

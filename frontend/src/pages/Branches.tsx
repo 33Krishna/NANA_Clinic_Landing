@@ -9,26 +9,27 @@ import { branchesData, type BranchData } from "@/data/branches";
 
 type BranchFilter = "all" | BranchData["id"];
 
+const normalizeBranchParam = (param: string | null): BranchFilter => {
+  if (param === "bhubaneswar" || param === "kataka" || param === "jajpur") {
+    return param;
+  }
+  if (param === "cuttack") {
+    return "kataka";
+  }
+  return "all";
+};
+
 const Branches = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const initialParam = searchParams.get("branch");
-  const validFilter: BranchFilter =
-    initialParam === "bhubaneswar" ||
-    initialParam === "cuttack" ||
-    initialParam === "jajpur"
-      ? initialParam
-      : "all";
+  const validFilter: BranchFilter = normalizeBranchParam(initialParam);
 
   const [selectedFilter, setSelectedFilter] =
     useState<BranchFilter>(validFilter);
 
   useEffect(() => {
     const param = searchParams.get("branch");
-    if (param === "bhubaneswar" || param === "cuttack" || param === "jajpur") {
-      setSelectedFilter(param);
-    } else if (!param) {
-      setSelectedFilter("all");
-    }
+    setSelectedFilter(normalizeBranchParam(param));
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, [searchParams]);
 
@@ -62,7 +63,7 @@ const Branches = () => {
           <p className="text-lg text-gray-600 max-w-3xl mx-auto">
             Explore our hearing, speech, and ear healthcare centers across{" "}
             <span className="font-semibold text-clinic-accent">
-              Bhubaneswar, Cuttack, and Jajpur
+              Bhubaneswar, Kataka, and Jajpur
             </span>
             . Find exact branch locations, phone numbers, clinical work carried
             out at each facility, and interactive embedded maps.

@@ -60,7 +60,7 @@ const Navbar = () => {
     {
       label: "Kataka",
       href: "/hearing-aid-clinic-kataka",
-      subtitle: "Mangalabag, Cuttack",
+      subtitle: "Mangalabag, Kataka",
     },
     {
       label: "Jajpur",
