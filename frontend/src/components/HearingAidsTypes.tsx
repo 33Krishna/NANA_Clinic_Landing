@@ -71,7 +71,12 @@ const HearingAidsTypes = () => {
           {hearingAidTypes.map((type, index) => (
             <div
               key={index}
-              className="card-modern reveal"
+              className={`card-modern md:bg-white md:rounded-2xl md:overflow-hidden md:border md:border-gray-100 md:card-shadow md:flex md:flex-col reveal ${
+                index === hearingAidTypes.length - 1 &&
+                hearingAidTypes.length % 3 === 1
+                  ? "lg:col-start-2"
+                  : ""
+              }`}
               style={{ transitionDelay: type.delay }}
             >
               <div className="relative overflow-hidden h-60">

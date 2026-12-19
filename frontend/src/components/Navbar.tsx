@@ -133,7 +133,7 @@ const Navbar = () => {
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex md:items-center md:space-x-4 lg:space-x-6 xl:space-x-7 whitespace-nowrap">
+          <nav className="hidden lg:flex lg:items-center lg:space-x-4 xl:space-x-7 whitespace-nowrap text-sm xl:text-base">
             {navItems.map((item) =>
               item.type === "dropdown" ? (
                 <div
@@ -213,18 +213,18 @@ const Navbar = () => {
           </nav>
 
           {/* Book Appointment Button */}
-          <div className="hidden md:block">
+          <div className="hidden lg:block shrink-0">
             <a
               href="#appointment"
               onClick={(e) => handleHashClick(e, "#appointment")}
-              className="button-primary cursor-pointer"
+              className="button-primary lg:px-4 lg:py-2.5 xl:px-6 xl:py-3 lg:text-sm xl:text-base cursor-pointer whitespace-nowrap"
             >
               Book Appointment
             </a>
           </div>
 
-          {/* Mobile Menu Button */}
-          <div className="md:hidden">
+          {/* Mobile / Tablet Menu Button */}
+          <div className="lg:hidden">
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className="p-2 rounded-md text-clinic-accent hover:text-clinic-primary focus:outline-none"
@@ -240,10 +240,10 @@ const Navbar = () => {
         </div>
       </div>
 
-      {/* Mobile Menu */}
+      {/* Mobile / Tablet Menu */}
       <div
         className={cn(
-          "absolute top-full left-0 right-0 bg-white shadow-lg md:hidden transition-all duration-300 overflow-hidden glass",
+          "absolute top-full left-0 right-0 bg-white shadow-lg lg:hidden transition-all duration-300 overflow-hidden glass",
           mobileMenuOpen ? "max-h-screen opacity-100" : "max-h-0 opacity-0 pointer-events-none"
         )}
       >

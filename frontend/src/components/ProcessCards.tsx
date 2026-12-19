@@ -2,10 +2,10 @@ import React from "react";
 
 const ProcessCards = () => {
   return (
-    <div>
+    <section className="md:py-16 md:bg-white">
       {/* Process Cards */}
-      <div className="mb-2">
-        <h2 className="text-3xl md:text-4xl font-bold text-center text-clinic-accent mb-16 reveal">
+      <div className="mb-2 md:mb-0 md:max-w-7xl md:mx-auto md:px-6 lg:px-8">
+        <h2 className="text-3xl md:text-4xl font-bold text-center text-clinic-accent mb-16 md:mb-12 reveal">
           Hear Better In{" "}
           <span className="text-clinic-primary">3 Easy Step</span>
         </h2>
@@ -39,7 +39,7 @@ const ProcessCards = () => {
           ].map((card, index) => (
             <div
               key={index}
-              className="card-modern reveal"
+              className="card-modern md:bg-white md:rounded-2xl md:overflow-hidden md:border md:border-gray-100 md:card-shadow md:flex md:flex-col reveal"
               style={{ transitionDelay: card.delay }}
             >
               <div className="relative overflow-hidden h-60">
@@ -62,7 +62,7 @@ const ProcessCards = () => {
           ))}
         </div>
       </div>
-    </div>
+    </section>
   );
 };
 

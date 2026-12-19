@@ -45,7 +45,7 @@ const DiscountAndFeatures = () => {
           <img
             src="/images/Brands/discount banner.jpg"
             alt="NANA Speech & Hearing Clinic - Better Hearing, Better Life"
-            className="max-w-full h-auto rounded-2xl shadow-2xl mx-auto"
+            className="max-w-full md:max-w-4xl lg:max-w-5xl w-full h-auto rounded-2xl shadow-2xl mx-auto"
           />
         </div>
       </div>

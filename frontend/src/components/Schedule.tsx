@@ -3,9 +3,11 @@ import { MdOutlineEmail } from "react-icons/md";
 
 const Schedule = () => {
     return (
-        <div id="contact" className="px-6 scroll-mt-24">
+        <section id="contact" className="px-6 md:px-0 md:py-16 md:bg-white scroll-mt-24">
+          <div className="md:max-w-7xl md:mx-auto md:px-6 lg:px-8">
             {/* Clinic Details */}
-            <div className="space-y-6">
+            <div className="space-y-6 md:space-y-0 md:grid md:grid-cols-12 md:gap-10 lg:gap-14 md:items-center">
+              <div className="space-y-6 md:col-span-6">
               <span className="inline-block px-4 py-1.5 bg-clinic-muted text-clinic-primary rounded-full text-sm font-medium reveal">
                 Book an Appointment
               </span>
@@ -66,16 +68,18 @@ const Schedule = () => {
                   </div>
                 </div>
               </div>
+              </div>
 
-              <div className="reveal" style={{ transitionDelay: "400ms" }}>
+              <div className="reveal md:col-span-6" style={{ transitionDelay: "400ms" }}>
                 <img
                   src="/images/form-picture.jpg"
                   alt="Modern reception area"
-                  className="rounded-xl shadow-lg w-full h-64 object-cover"
+                  className="rounded-xl md:rounded-2xl shadow-lg w-full h-64 md:h-80 lg:h-[380px] object-cover"
                 />
               </div>
             </div>
-        </div>
+          </div>
+        </section>
     )
 }
 

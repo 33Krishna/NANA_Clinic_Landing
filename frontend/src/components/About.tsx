@@ -46,9 +46,9 @@ const About = () => {
   return (
     <section id="about" className="py-20 bg-white scroll-mt-20" ref={sectionRef}>
       <div className="section-container">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-10 lg:gap-14 items-center">
           <div className="relative reveal">
-            <div className="w-full h-[450px] rounded-2xl overflow-hidden card-shadow">
+            <div className="w-full h-[450px] md:h-[380px] lg:h-[450px] rounded-2xl overflow-hidden card-shadow">
               <img
                 src={images[currentImageIndex]}
                 alt="Sliding images"
@@ -65,7 +65,7 @@ const About = () => {
                 </div>
               </div>
             </div>
-            <div className="absolute -top-6 -left-6 bg-clinic-primary text-white p-5 rounded-xl shadow-lg">
+            <div className="absolute -top-6 -left-6 md:-top-4 md:-left-4 lg:-top-6 lg:-left-6 bg-clinic-primary text-white p-5 rounded-xl shadow-lg">
               <div className="font-bold text-2xl">7+</div>
               <div className="text-sm">Years of Excellence</div>
             </div>

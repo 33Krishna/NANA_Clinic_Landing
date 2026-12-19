@@ -106,11 +106,11 @@ const Testimonials = () => {
           </p>
         </div> */}
 
-        <div className="relative reveal" style={{ transitionDelay: '300ms' }}>
+        <div className="relative md:px-6 lg:px-8 reveal" style={{ transitionDelay: '300ms' }}>
           {/* Navigation buttons */}
           <button 
             onClick={scrollToPrev}
-            className="absolute left-0 top-1/2 -translate-y-1/2 z-10 bg-white w-10 h-10 rounded-full shadow-lg flex items-center justify-center text-clinic-accent hover:text-clinic-primary transition-all md:-left-5"
+            className="absolute left-0 top-1/2 -translate-y-1/2 z-10 bg-white w-10 h-10 rounded-full shadow-lg flex items-center justify-center text-clinic-accent hover:text-clinic-primary transition-all md:left-0 lg:-left-3"
             aria-label="Previous testimonial"
           >
             <ChevronLeft size={20} />
@@ -118,7 +118,7 @@ const Testimonials = () => {
           
           <button 
             onClick={scrollToNext}
-            className="absolute right-0 top-1/2 -translate-y-1/2 z-10 bg-white w-10 h-10 rounded-full shadow-lg flex items-center justify-center text-clinic-accent hover:text-clinic-primary transition-all md:-right-5"
+            className="absolute right-0 top-1/2 -translate-y-1/2 z-10 bg-white w-10 h-10 rounded-full shadow-lg flex items-center justify-center text-clinic-accent hover:text-clinic-primary transition-all md:right-0 lg:-right-3"
             aria-label="Next testimonial"
           >
             <ChevronRight size={20} />
@@ -133,7 +133,7 @@ const Testimonials = () => {
             {testimonials.map((testimonial, index) => (
               <div 
                 key={testimonial.name} 
-                className="testimonial-card flex-shrink-0 w-full md:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] bg-white rounded-xl p-6 card-shadow"
+                className="testimonial-card flex-shrink-0 w-full md:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] bg-white rounded-xl p-6 card-shadow md:flex md:flex-col md:justify-between"
               >
                 <div className="flex items-center space-x-4 mb-4">
                   <div className="w-14 h-14 rounded-full overflow-hidden">
