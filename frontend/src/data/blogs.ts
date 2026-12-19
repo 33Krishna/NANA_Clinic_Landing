@@ -54,6 +54,158 @@ export interface BlogPostData {
 
 export const blogs: BlogPostData[] = [
   {
+    id: "hearing-aid-center-cuttack-guide",
+    title: "Hearing Aid Center in Cuttack: Tests, Prices & Specialist Care",
+    seoTitle: "Hearing Aid Center in Cuttack: Tests, Prices & Specialist Care",
+    metaDescription:
+      "Looking for a hearing aid center in Cuttack? Learn about audiometry tests, digital hearing aid options, reprogramming, and care from Dr. Prateek Nayak at NANA Speech & Hearing Clinic.",
+    excerpt:
+      "Looking for a hearing aid center in Cuttack? Learn about audiometry tests, digital hearing aid options, reprogramming, and care from Dr. Prateek Nayak at NANA Speech & Hearing Clinic.",
+    content: [
+      "Finding a reliable hearing aid center in Cuttack is about more than picking a device off a shelf. Clear hearing depends on an accurate diagnosis, a comfortable fit that matches daily life in Cuttack's busy markets and neighborhoods, and ongoing tuning after you take the device home.",
+      "At NANA Speech & Hearing Clinic, our Cuttack branch supports patients and families across the Silver City—alongside our main branch in Bhubaneswar and our Jajpur branch—with diagnostic audiology, hearing aid trials, reprogramming, and speech/voice care.",
+    ],
+    sections: [
+      {
+        heading: "Early Signs a Hearing Check Is Worth Booking",
+        paragraphs: [
+          "Many people adapt to mild hearing loss for years before realizing how much they are missing. Consider booking an assessment if you notice:",
+        ],
+        bullets: [
+          {
+            label: "Muffled speech in noise",
+            text: "Trouble following conversations in family gatherings, clinics, or traffic.",
+          },
+          {
+            label: "Constant repeating",
+            text: "Asking relatives to repeat themselves or feeling people speak too softly.",
+          },
+          {
+            label: "Rising volume",
+            text: "TV or mobile call volumes set higher than what others find comfortable.",
+          },
+          {
+            label: "Ear ringing",
+            text: "Ongoing buzzing, humming, or ringing (tinnitus).",
+          },
+          {
+            label: "Mental fatigue",
+            text: "Feeling drained after phone calls or group discussions.",
+          },
+        ],
+      },
+      {
+        heading: "What to Expect at a Cuttack Audiology Visit",
+        paragraphs: [
+          "A proper evaluation protects you from buying an underpowered or poorly matched device:",
+        ],
+        orderedSteps: [
+          {
+            label: "Case History & Otoscopy",
+            text: "Reviewing symptoms and checking the ear canal for wax buildup or visible middle-ear issues.",
+          },
+          {
+            label: "Pure Tone Audiometry (PTA)",
+            text: "Mapping hearing thresholds across frequencies to identify the exact degree and type of hearing loss.",
+          },
+          {
+            label: "Speech Audiometry",
+            text: "Measuring word clarity in quiet and challenging conditions.",
+          },
+          {
+            label: "Guided Trial & Counseling",
+            text: "Trying suitable digital models in-clinic so you can compare comfort and clarity before committing.",
+          },
+        ],
+      },
+      {
+        heading: "Choosing the Right Hearing Aid for Daily Life",
+        paragraphs: [
+          "Rather than chasing a generic discount, compare options around fit, sound processing, and local service:",
+        ],
+        table: {
+          headers: ["Factor", "What to Look For"],
+          rows: [
+            [
+              "Form Factor",
+              "Behind-the-Ear (BTE), Receiver-in-Canal (RIC), or discreet custom In-the-Ear styles matched to your audiogram and dexterity.",
+            ],
+            [
+              "Noise Management",
+              "Multi-channel processing that prioritizes speech while softening street noise, fans, and crowds.",
+            ],
+            [
+              "Power Type",
+              "Rechargeable lithium-ion cells for convenience, or replaceable zinc-air batteries if preferred.",
+            ],
+            [
+              "Connectivity",
+              "Direct Bluetooth streaming for calls and media where supported.",
+            ],
+            [
+              "Local Tuning",
+              "Access to reprogramming and follow-up adjustments as your brain adapts.",
+            ],
+          ],
+        },
+      },
+      {
+        heading: "Why Local Cuttack Follow-Up Matters",
+        paragraphs: [
+          "Online amplifiers cannot replace calibrated testing or real-world fine-tuning. Local follow-up gives you:",
+        ],
+        bullets: [
+          {
+            text: "Adjustments based on your actual listening feedback after week one and month one.",
+          },
+          {
+            text: "Routine cleaning, moisture protection, and receiver/dome maintenance.",
+          },
+          {
+            text: "Easy coordination with our broader clinical network in Bhubaneswar and Jajpur when needed.",
+          },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "How do hearing aid prices vary in Cuttack?",
+        answer:
+          "Costs depend on channel count, noise reduction, rechargeability, wireless features, and shell/receiver style. After your audiogram, an audiologist can explain transparent tiers across budgets.",
+      },
+      {
+        question: "Can I get an older hearing aid reprogrammed in Cuttack?",
+        answer:
+          "Yes. Many digital hearing aids can be re-evaluated and reprogrammed if they feel harsh, muffled, or out of sync with current hearing levels.",
+      },
+      {
+        question: "How long does a first appointment take?",
+        answer:
+          "A standard hearing evaluation and initial trial generally takes 45 to 60 minutes.",
+      },
+    ],
+    ctaBox: {
+      heading: "Book Your Cuttack Consultation",
+      subtitle:
+        "Visit nanahearing.com or call/WhatsApp the Cuttack branch to schedule a hearing assessment and trial.",
+      clinic: "NANA Speech & Hearing Clinic — Cuttack Branch, Odisha",
+      specialist:
+        "Dr. Prateek Nayak — Head Audiologist, Speech Therapist & Voice Specialist",
+      otherBranches: "Main Branch in Bhubaneswar & Jajpur Branch",
+      address:
+        "1st Floor, Near UCO Bank ATM, Kathagola Road, Mangalabag, Cuttack, Odisha 753001",
+      phone: "+91 720 545 4269",
+      telHref: "tel:+917205454269",
+      hours: "Mon–Sat, 9:30 AM – 6:30 PM",
+    },
+    image: "/images/form-picture.jpg",
+    imageAlt:
+      "Ear examination and hearing aid consultation at NANA Speech & Hearing Clinic in Cuttack",
+    date: "December 19, 2026",
+    category: "Hearing Care Guide",
+    readTime: "5 min read",
+  },
+  {
     id: "hearing-aid-clinic-bhubaneswar-guide",
     title:
       "Hearing Aid Clinic in Bhubaneswar: How to Choose the Right Specialist & Device",
