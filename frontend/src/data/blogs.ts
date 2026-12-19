@@ -3,8 +3,29 @@ export interface BlogHighlightItem {
   description: string;
 }
 
+export interface BlogSection {
+  heading: string;
+  paragraphs?: string[];
+  bullets?: { label?: string; text: string }[];
+  orderedSteps?: { label: string; text: string }[];
+  table?: {
+    headers: [string, string];
+    rows: [string, string][];
+  };
+  afterParagraphs?: string[];
+}
+
+export interface BlogFaqItem {
+  question: string;
+  answer: string;
+}
+
 export interface BlogCtaBox {
   heading: string;
+  subtitle?: string;
+  clinic?: string;
+  specialist?: string;
+  otherBranches?: string;
   address: string;
   phone: string;
   telHref: string;
@@ -19,6 +40,8 @@ export interface BlogPostData {
   excerpt: string;
   content: string[];
   highlights?: BlogHighlightItem[];
+  sections?: BlogSection[];
+  faqs?: BlogFaqItem[];
   closingContent?: string[];
   ctaBox?: BlogCtaBox;
   image: string;
@@ -30,6 +53,163 @@ export interface BlogPostData {
 }
 
 export const blogs: BlogPostData[] = [
+  {
+    id: "hearing-aid-clinic-bhubaneswar-guide",
+    title:
+      "Hearing Aid Clinic in Bhubaneswar: How to Choose the Right Specialist & Device",
+    seoTitle:
+      "Hearing Aid Clinic in Bhubaneswar: How to Choose the Right Specialist & Device",
+    metaDescription:
+      "Looking for a trusted hearing aid clinic in Bhubaneswar? Learn how diagnostic hearing tests work, how to choose the right hearing aid, and how Dr. Prateek Nayak at NANA Speech & Hearing Clinic can help.",
+    excerpt:
+      "Looking for a trusted hearing aid clinic in Bhubaneswar? Learn how diagnostic hearing tests work, how to choose the right hearing aid, and how Dr. Prateek Nayak at NANA Speech & Hearing Clinic can help.",
+    content: [
+      "If you or a loved one have been asking people to repeat themselves, turning the TV volume up, or struggling to follow conversations in noisy rooms, you are not alone. Finding the right hearing aid clinic in Bhubaneswar is the most important first step toward hearing clearly again—not just to buy a device, but to get an accurate diagnosis and long-term care.",
+      "At NANA Speech & Hearing Clinic, we guide patients across Bhubaneswar (and our regional branches in Cuttack and Jajpur) through every stage of hearing rehabilitation, from comprehensive testing to precision hearing aid fitting and follow-up tuning.",
+    ],
+    sections: [
+      {
+        heading: "Signs You Should Book a Hearing Assessment",
+        paragraphs: [
+          "Hearing loss often develops gradually, making it easy to ignore. Consider scheduling a professional evaluation if you notice:",
+        ],
+        bullets: [
+          {
+            label: "Difficulty in crowds",
+            text: "Voices sound muffled in restaurants, family gatherings, or traffic.",
+          },
+          {
+            label: "Frequent repetition",
+            text: 'You often say "what?" or assume someone is mumbling.',
+          },
+          {
+            label: "Volume conflicts",
+            text: "Family members mention the TV or phone is too loud.",
+          },
+          {
+            label: "Ringing in the ears (tinnitus)",
+            text: "Persistent buzzing, humming, or ringing sounds.",
+          },
+          {
+            label: "Listening fatigue",
+            text: "Feeling unusually tired after phone calls or long conversations.",
+          },
+        ],
+      },
+      {
+        heading: "What Happens During a Proper Hearing Test?",
+        paragraphs: [
+          "Buying a hearing aid without a clinical evaluation is like buying prescription glasses without an eye test. At a qualified audiology center in Bhubaneswar, your visit should include:",
+        ],
+        orderedSteps: [
+          {
+            label: "Case History & Ear Examination (Otoscopy)",
+            text: "Checking for simple, treatable issues like earwax blockage or middle-ear fluid.",
+          },
+          {
+            label: "Pure Tone Audiometry (PTA)",
+            text: "Measuring the softest sounds you can hear across different pitches to map your exact degree and type of hearing loss.",
+          },
+          {
+            label: "Speech Audiometry",
+            text: "Testing how clearly you understand spoken words, not just beeps.",
+          },
+          {
+            label: "Hearing Aid Trial & Counseling",
+            text: "Letting you actually hear the difference with suitable digital devices tailored to your lifestyle and budget before you decide.",
+          },
+        ],
+      },
+      {
+        heading: "How to Choose the Right Hearing Aid",
+        paragraphs: [
+          "Modern hearing aids are discreet, smart, and far removed from the bulky whistling devices of the past. When comparing options in Bhubaneswar, focus on clinical fit over brand hype:",
+        ],
+        table: {
+          headers: ["Feature to Consider", "Why It Matters"],
+          rows: [
+            [
+              "Style & Comfort",
+              "Options include Behind-the-Ear (BTE), Receiver-in-Canal (RIC), and discreet In-the-Ear (ITE/CIC) models depending on your ear shape and hearing loss level.",
+            ],
+            [
+              "Noise Reduction",
+              "Essential for Indian environments—helps focus on speech while dampening traffic, fans, and crowd noise.",
+            ],
+            [
+              "Rechargeability",
+              "Eliminates the hassle of handling tiny disposable batteries every few days.",
+            ],
+            [
+              "Bluetooth Connectivity",
+              "Lets you stream phone calls and audio directly to your ears.",
+            ],
+            [
+              "After-Sales Tuning",
+              "Your brain adjusts to sound over time. Ongoing reprogramming and follow-up care matter just as much as the device itself.",
+            ],
+          ],
+        },
+      },
+      {
+        heading: "Why Local Follow-Up Care Beats Online Buying",
+        paragraphs: [
+          "You can order a basic amplifier online, but you cannot download a calibrated ear exam or real-ear reprogramming. Proper hearing care requires:",
+        ],
+        bullets: [
+          {
+            text: "Custom acoustic programming based on your audiogram.",
+          },
+          {
+            text: "Regular cleaning, moisture checks, and dome/tube replacements.",
+          },
+          {
+            text: "Periodic re-testing as your hearing needs evolve.",
+          },
+        ],
+        afterParagraphs: [
+          "Because NANA Speech & Hearing Clinic serves patients locally across Bhubaneswar (our main branch in the capital region), Cuttack, and Jajpur, ongoing support and adjustments are always close by.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "How much do hearing aids cost in Bhubaneswar?",
+        answer:
+          "Prices vary widely based on technology level, noise-cancellation channels, rechargeability, and Bluetooth features. During a consultation, an audiologist will walk you through transparent options across budgets after completing your hearing test.",
+      },
+      {
+        question: "How long does a hearing aid trial take?",
+        answer:
+          "An initial diagnostic assessment and guided hearing aid trial typically takes about 45 to 60 minutes, giving you time to ask questions and experience different sound profiles comfortably.",
+      },
+      {
+        question: "Can an existing hearing aid be reprogrammed?",
+        answer:
+          "Yes. If you already own a digital hearing aid that feels too loud, too soft, or unclear, our clinic provides professional hearing aid reprogramming and fine-tuning services.",
+      },
+    ],
+    ctaBox: {
+      heading: "Ready to Hear Clearly Again?",
+      subtitle:
+        "Do not wait for hearing loss to isolate you from the conversations that matter most.",
+      clinic: "NANA Speech & Hearing Clinic (Main Branch – Bhubaneswar, Odisha)",
+      specialist:
+        "Dr. Prateek Nayak — Head Audiologist, Speech Therapist & Voice Specialist",
+      otherBranches: "Cuttack & Jajpur",
+      address:
+        "1st Floor, 772, Infront of Maharshi College, Saheed Nagar, Bhubaneswar, Odisha 751007",
+      phone: "+91 720 545 4269",
+      telHref: "tel:+917205454269",
+      hours: "Mon–Sat, 9:00 AM – 7:30 PM",
+    },
+    image: "/images/Profile/blog_1_img.jpeg",
+    imageAlt:
+      "Diagnostic hearing test and hearing aid consultation at NANA Speech & Hearing Clinic in Bhubaneswar",
+    date: "December 19, 2026",
+    category: "Hearing Care Guide",
+    readTime: "5 min read",
+  },
   {
     id: "best-digital-hearing-aids",
     title: "How to Choose the Right Digital Hearing Aid",
@@ -69,7 +249,7 @@ export const blogs: BlogPostData[] = [
       telHref: "tel:+917205454269",
       hours: "Mon–Sat, 9:00 AM – 7:30 PM",
     },
-    image: "/images/about-5.jpg",
+    image: "/images/Profile/blog_1_img.jpeg",
     imageAlt:
       "Digital hearing aid fitting at NANA Speech & Hearing Clinic Saheed Nagar Bhubaneswar",
     aliases: ["best-digital-hearing-aids-bhubaneswar"],

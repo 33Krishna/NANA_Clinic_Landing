@@ -7,18 +7,26 @@ import ActionButtons from "@/components/ActionButtons";
 import { Button } from "@/components/ui/button";
 import { blogs } from "@/data/blogs";
 import {
-  Calendar,
-  Clock,
   ArrowLeft,
+  Building2,
+  Calendar,
   CheckCircle2,
+  Clock,
+  HelpCircle,
   MapPin,
   PhoneCall,
+  Stethoscope,
 } from "lucide-react";
 
-const BlogPost = () => {
+interface BlogPostProps {
+  forcedId?: string;
+}
+
+const BlogPost = ({ forcedId }: BlogPostProps) => {
   const { id } = useParams<{ id: string }>();
+  const slug = forcedId || id;
   const blog = blogs.find(
-    (b) => b.id === id || (id ? b.aliases?.includes(id) : false)
+    (b) => b.id === slug || (slug ? b.aliases?.includes(slug) : false)
   );
 
   if (!blog) {
@@ -129,6 +137,128 @@ const BlogPost = () => {
               </div>
             )}
 
+            {/* Structured Sections */}
+            {blog.sections &&
+              blog.sections.map((section, sIdx) => (
+                <section key={sIdx} className="pt-4 space-y-4">
+                  <h2 className="text-2xl sm:text-3xl font-bold text-clinic-accent tracking-tight">
+                    {section.heading}
+                  </h2>
+
+                  {section.paragraphs &&
+                    section.paragraphs.map((p, pIdx) => (
+                      <p key={pIdx} className="text-base sm:text-lg">
+                        {p}
+                      </p>
+                    ))}
+
+                  {section.bullets && section.bullets.length > 0 && (
+                    <div className="bg-white rounded-2xl border border-clinic-primary/20 p-5 sm:p-6 shadow-sm space-y-3">
+                      {section.bullets.map((bullet, bIdx) => (
+                        <div key={bIdx} className="flex items-start gap-3">
+                          <CheckCircle2 className="h-5 w-5 text-clinic-primary shrink-0 mt-1" />
+                          <p className="text-base text-gray-700 m-0">
+                            {bullet.label && (
+                              <strong className="text-clinic-accent font-semibold">
+                                {bullet.label}:{" "}
+                              </strong>
+                            )}
+                            {bullet.text}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+
+                  {section.orderedSteps && section.orderedSteps.length > 0 && (
+                    <div className="space-y-3">
+                      {section.orderedSteps.map((step, stIdx) => (
+                        <div
+                          key={stIdx}
+                          className="flex items-start gap-3.5 bg-white rounded-xl border border-clinic-muted p-4 sm:p-5 shadow-sm"
+                        >
+                          <span className="w-7 h-7 rounded-full bg-clinic-primary text-white text-sm font-bold flex items-center justify-center shrink-0 mt-0.5">
+                            {stIdx + 1}
+                          </span>
+                          <p className="text-base text-gray-700 m-0">
+                            <strong className="text-clinic-accent font-semibold">
+                              {step.label}:{" "}
+                            </strong>
+                            {step.text}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+
+                  {section.table && (
+                    <div className="overflow-x-auto rounded-2xl border border-clinic-primary/20 shadow-sm bg-white my-6">
+                      <table className="w-full text-left border-collapse">
+                        <thead>
+                          <tr className="bg-clinic-muted/70 border-b border-clinic-primary/20">
+                            {section.table.headers.map((header, hIdx) => (
+                              <th
+                                key={hIdx}
+                                className="py-3.5 px-4 sm:px-5 text-sm font-bold text-clinic-accent uppercase tracking-wider"
+                              >
+                                {header}
+                              </th>
+                            ))}
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y divide-gray-100">
+                          {section.table.rows.map(([feature, details], rIdx) => (
+                            <tr
+                              key={rIdx}
+                              className="hover:bg-clinic-secondary/40 transition-colors"
+                            >
+                              <td className="py-3.5 px-4 sm:px-5 font-semibold text-clinic-accent align-top whitespace-nowrap text-sm sm:text-base">
+                                {feature}
+                              </td>
+                              <td className="py-3.5 px-4 sm:px-5 text-gray-700 text-sm sm:text-base">
+                                {details}
+                              </td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  )}
+
+                  {section.afterParagraphs &&
+                    section.afterParagraphs.map((ap, apIdx) => (
+                      <p key={apIdx} className="text-base sm:text-lg">
+                        {ap}
+                      </p>
+                    ))}
+                </section>
+              ))}
+
+            {/* FAQs Section */}
+            {blog.faqs && blog.faqs.length > 0 && (
+              <section className="pt-4 space-y-4">
+                <h2 className="text-2xl sm:text-3xl font-bold text-clinic-accent tracking-tight">
+                  Frequently Asked Questions (FAQs)
+                </h2>
+                <div className="space-y-4">
+                  {blog.faqs.map((faq, fIdx) => (
+                    <div
+                      key={fIdx}
+                      className="bg-white rounded-2xl border border-clinic-muted p-5 sm:p-6 shadow-sm"
+                    >
+                      <h3 className="flex items-start gap-2.5 text-lg font-bold text-clinic-accent mb-2">
+                        <HelpCircle className="w-5 h-5 text-clinic-primary shrink-0 mt-1" />
+                        <span>{faq.question}</span>
+                      </h3>
+                      <p className="text-base text-gray-600 m-0 pl-7">
+                        {faq.answer}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </section>
+            )}
+
             {blog.closingContent &&
               blog.closingContent.map((paragraph, index) => (
                 <p key={`closing-${index}`} className="text-base sm:text-lg">
@@ -137,13 +267,45 @@ const BlogPost = () => {
               ))}
           </div>
 
-          {/* Book Your Trial CTA Box */}
+          {/* CTA Box */}
           {blog.ctaBox && (
-            <div className="mt-10 bg-gradient-to-br from-clinic-accent to-clinic-dark text-white rounded-2xl p-6 sm:p-8 shadow-xl">
-              <h2 className="text-2xl font-bold text-white mb-4">
+            <div className="mt-12 bg-gradient-to-br from-clinic-accent to-clinic-dark text-white rounded-2xl p-6 sm:p-8 shadow-xl">
+              <h2 className="text-2xl font-bold text-white mb-2">
                 {blog.ctaBox.heading}
               </h2>
-              <div className="space-y-3 text-white/90 text-sm sm:text-base mb-6">
+              {blog.ctaBox.subtitle && (
+                <p className="text-white/85 text-sm sm:text-base mb-5">
+                  {blog.ctaBox.subtitle}
+                </p>
+              )}
+              <div className="space-y-2.5 text-white/90 text-sm sm:text-base mb-6">
+                {blog.ctaBox.clinic && (
+                  <p className="flex items-start gap-2.5">
+                    <Building2 className="w-5 h-5 text-clinic-primary shrink-0 mt-0.5" />
+                    <span>
+                      <strong className="text-white">Clinic:</strong>{" "}
+                      {blog.ctaBox.clinic}
+                    </span>
+                  </p>
+                )}
+                {blog.ctaBox.specialist && (
+                  <p className="flex items-start gap-2.5">
+                    <Stethoscope className="w-5 h-5 text-clinic-primary shrink-0 mt-0.5" />
+                    <span>
+                      <strong className="text-white">Specialist:</strong>{" "}
+                      {blog.ctaBox.specialist}
+                    </span>
+                  </p>
+                )}
+                {blog.ctaBox.otherBranches && (
+                  <p className="flex items-start gap-2.5">
+                    <MapPin className="w-5 h-5 text-clinic-primary shrink-0 mt-0.5" />
+                    <span>
+                      <strong className="text-white">Other Branches:</strong>{" "}
+                      {blog.ctaBox.otherBranches}
+                    </span>
+                  </p>
+                )}
                 <p className="flex items-start gap-2.5">
                   <MapPin className="w-5 h-5 text-clinic-primary shrink-0 mt-0.5" />
                   <span>{blog.ctaBox.address}</span>
@@ -164,7 +326,7 @@ const BlogPost = () => {
                   to="/#appointment"
                   className="inline-flex items-center justify-center bg-white text-clinic-accent hover:bg-clinic-muted font-semibold px-6 py-2.5 rounded-full transition-colors text-sm sm:text-base"
                 >
-                  Book Free Trial
+                  Book Consultation
                 </Link>
                 <a
                   href={blog.ctaBox.telHref}
