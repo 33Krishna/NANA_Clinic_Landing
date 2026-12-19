@@ -17,6 +17,7 @@ import Services from '@/components/Services';
 import About from '@/components/About';
 import DoctorSpotlight from '@/components/DoctorSpotlight';
 import Testimonials from '@/components/Testimonials';
+import FAQSection from '@/components/FAQSection';
 import BranchLocator from '@/components/BranchLocator';
 
 const Index = () => {
@@ -75,6 +76,7 @@ const Index = () => {
       <About />
       <DoctorSpotlight />
       <Testimonials />
+      <FAQSection />
       <Schedule />
       <BranchLocator />
       <Footer />

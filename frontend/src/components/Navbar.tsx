@@ -77,6 +77,7 @@ const Navbar = () => {
     { name: "Services", href: "#services", type: "hash" },
     { name: "About", href: "#about", type: "hash" },
     { name: "Testimonials", href: "#testimonials", type: "hash" },
+    { name: "FAQ", href: "#faq", type: "hash" },
     { name: "Contact", href: "#contact", type: "hash" },
   ];
 
@@ -132,7 +133,7 @@ const Navbar = () => {
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex md:items-center md:space-x-5 lg:space-x-8">
+          <nav className="hidden md:flex md:items-center md:space-x-4 lg:space-x-6 xl:space-x-7 whitespace-nowrap">
             {navItems.map((item) =>
               item.type === "dropdown" ? (
                 <div
