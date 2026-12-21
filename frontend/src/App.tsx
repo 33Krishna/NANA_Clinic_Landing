@@ -36,6 +36,10 @@ const App = () => (
             path="/hearing-aid-clinic-bhubaneswar-guide"
             element={<BlogPost forcedId="hearing-aid-clinic-bhubaneswar-guide" />}
           />
+          <Route
+            path="/cuttack/hearing-aid-center-cuttack-guide"
+            element={<BlogPost forcedId="hearing-aid-center-cuttack-guide" />}
+          />
           <Route path="/branches" element={<Branches />} />
           <Route
             path="/hearing-aid-clinic-bhubaneswar"
