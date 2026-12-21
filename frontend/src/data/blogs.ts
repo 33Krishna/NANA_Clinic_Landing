@@ -26,10 +26,14 @@ export interface BlogCtaBox {
   clinic?: string;
   specialist?: string;
   otherBranches?: string;
-  address: string;
+  branchLocations?: { label: string; address: string }[];
+  address?: string;
   phone: string;
   telHref: string;
-  hours: string;
+  secondaryPhone?: string;
+  secondaryTelHref?: string;
+  hours?: string;
+  website?: string;
 }
 
 export interface BlogPostData {
@@ -37,6 +41,7 @@ export interface BlogPostData {
   title: string;
   seoTitle?: string;
   metaDescription?: string;
+  keywords?: string;
   excerpt: string;
   content: string[];
   highlights?: BlogHighlightItem[];
@@ -53,6 +58,150 @@ export interface BlogPostData {
 }
 
 export const blogs: BlogPostData[] = [
+  {
+    id: "early-signs-hearing-loss-hearing-test-odisha",
+    title:
+      "Early Signs of Hearing Loss: When to Get a Hearing Test (And What Happens Next)",
+    seoTitle:
+      "Early Signs of Hearing Loss & When to Get a Hearing Test in Odisha | NANA Clinic",
+    metaDescription:
+      "Struggling to hear conversations in noisy rooms? Learn the early symptoms of hearing loss, how a diagnostic hearing test works, and modern hearing aid options in Bhubaneswar, Cuttack & Jajpur.",
+    keywords:
+      "hearing loss symptoms Bhubaneswar, hearing test clinic Cuttack, digital hearing aids Jajpur, audiologist near me Odisha, speech and hearing clinic Odisha, NANA Speech and Hearing Clinic",
+    excerpt:
+      "Struggling to hear conversations in noisy rooms? Learn the early symptoms of hearing loss, how a diagnostic hearing test works, and modern hearing aid options in Bhubaneswar, Cuttack & Jajpur.",
+    content: [
+      "Hearing loss rarely happens overnight. For most adults and seniors across Bhubaneswar, Cuttack, and Jajpur, it creeps in gradually—so slowly that your brain adapts to the silence long before you realize what you are missing. Often, it is a spouse, child, or colleague who notices first.",
+      'At NANA Speech & Hearing Clinic, led by Dr. Prateek Nayak (Head Audiologist, Speech Therapist & Voice Specialist), we encourage families not to wait until hearing loss feels "severe." Catching hearing changes early makes treatment simpler, protects brain sharpness, and keeps everyday conversations effortless.',
+    ],
+    sections: [
+      {
+        heading: "1. Subtle Signs of Hearing Loss People Often Miss",
+        paragraphs: [
+          "You don't have to miss loud sounds like car horns or doorbells to have hearing loss. In fact, early hearing changes usually affect high-pitched consonant sounds first, which makes speech sound unclear rather than quiet. Watch for these common symptoms:",
+        ],
+        bullets: [
+          {
+            label: "Hearing People, But Missing Words",
+            text: "Feeling like everyone is mumbling—especially women, children, or soft-spoken family members.",
+          },
+          {
+            label: "Trouble in Noisy Places",
+            text: "Struggling to follow conversations at family weddings, busy markets, restaurants, or group meetings even when you hear fine in a quiet room.",
+          },
+          {
+            label: "Turning Up the TV or Phone Volume",
+            text: "Family members commenting that the television is too loud, or frequently switching phone calls to speakerphone.",
+          },
+          {
+            label: "Asking People to Repeat Themselves",
+            text: 'Relying on "What?" or "Come again?" more often, or watching people\'s lips closely to fill in missing words.',
+          },
+          {
+            label: "Listening Fatigue",
+            text: "Feeling unusually tired or withdrawn after social gatherings because your brain is working overtime just to decode speech.",
+          },
+        ],
+      },
+      {
+        heading: "2. What Happens During a Diagnostic Hearing Test?",
+        paragraphs: [
+          "Many people put off getting checked because they worry a hearing test will be uncomfortable or complicated. In reality, a standard diagnostic hearing evaluation is painless, non-invasive, and usually takes 20 to 30 minutes:",
+        ],
+        orderedSteps: [
+          {
+            label: "Ear Canal Examination (Otoscopy)",
+            text: "Your audiologist checks for simple, easily treatable issues first—like impacted earwax, moisture, or middle-ear fluid.",
+          },
+          {
+            label: "Pure Tone Audiometry (PTA)",
+            text: "Sitting in a quiet, sound-treated room with headphones, you simply press a button or raise your hand whenever you hear soft tones at different pitches and volumes.",
+          },
+          {
+            label: "Speech Audiometry",
+            text: "You repeat back simple words to measure how clearly your brain understands spoken language—not just raw volume.",
+          },
+          {
+            label: "Clear Results (Audiogram)",
+            text: "Right after the test, you get a visual chart showing whether your hearing is normal, whether the issue is temporary (conductive) or nerve-related (sensorineural), and the exact next steps.",
+          },
+        ],
+      },
+      {
+        heading: "3. Modern Hearing Aids: Smarter, Smaller, and Built for Daily Life",
+        paragraphs: [
+          "If your hearing test shows you would benefit from amplification, today's digital hearing aids look and sound nothing like the bulky devices from years ago:",
+        ],
+        bullets: [
+          {
+            label: "Crystal-Clear Speech Focus",
+            text: "Built-in directional microphones and noise-reduction chips automatically soften background traffic or fan noise while keeping human voices clear.",
+          },
+          {
+            label: "Discreet, Comfortable Styles",
+            text: "From sleek Receiver-in-Canal (RIC) models hidden behind the ear to custom in-the-ear designs, options match your comfort and cosmetic preferences.",
+          },
+          {
+            label: "Direct Bluetooth & Rechargeable Convenience",
+            text: "Stream phone calls, WhatsApp voice notes, and TV audio directly to your ears—and charge overnight in a simple dock with no tiny batteries to swap.",
+          },
+          {
+            label: "Free In-Clinic Trial & Reprogramming",
+            text: "The key to success isn't just buying a device; it's having a certified audiologist program and fine-tune it to your exact audiogram and real-world listening needs.",
+          },
+        ],
+      },
+      {
+        heading: "4. How Hearing Connects to Speech Clarity & Therapy",
+        paragraphs: [
+          "Hearing and speech work as a single two-way system. When hearing loss goes untreated for years—or when a child experiences mild hearing issues during early growth—speech clarity can be affected too.",
+        ],
+        bullets: [
+          {
+            label: "For Adults",
+            text: "Sometimes after long-standing hearing loss, re-learning to distinguish crisp sounds takes a short adjustment period. Combining properly fitted hearing aids with targeted auditory training and speech clarity tips helps your brain adapt much faster.",
+          },
+          {
+            label: "For Children",
+            text: "Any child showing a speech delay, unclear pronunciation, or frequent ear infections should always have their hearing checked first alongside pediatric speech therapy, ensuring they can hear every sound they are learning to speak.",
+          },
+        ],
+      },
+    ],
+    ctaBox: {
+      heading: "Book Your Hearing Test & Free Hearing Aid Trial in Odisha",
+      subtitle:
+        "Clear hearing keeps you connected to family, work, and the moments that matter most. Under the leadership of Dr. Prateek Nayak (Head Audiologist, Speech Therapist & Voice Specialist), NANA Speech & Hearing Clinic offers comprehensive hearing tests, digital hearing aid trials and reprogramming, and speech therapy across three convenient Odisha branches:",
+      branchLocations: [
+        {
+          label: "Bhubaneswar (Main Branch)",
+          address:
+            "1st Floor, 772, In front of Maharshi College, Saheed Nagar, Bhubaneswar – 751007",
+        },
+        {
+          label: "Cuttack Branch",
+          address:
+            "Near UCO Bank ATM, Kathagola Road, Mangalabag, Cuttack – 753001",
+        },
+        {
+          label: "Jajpur Branch",
+          address:
+            "Laxmi Bhandar, Near Bharat Petrol Pump, Duburi Square, Jajpur – 755026",
+        },
+      ],
+      phone: "+91 72054 54269",
+      telHref: "tel:+917205454269",
+      secondaryPhone: "+91 99388 34269",
+      secondaryTelHref: "tel:+919938834269",
+      website: "https://nanahearing.com/",
+    },
+    image: "/images/Profile/blog_1_img.jpeg",
+    imageAlt:
+      "Ear canal examination and diagnostic hearing test at NANA Speech & Hearing Clinic Odisha",
+    date: "December 21, 2026",
+    category: "Hearing Health",
+    readTime: "5 min read",
+  },
   {
     id: "hearing-aid-clinic-bhubaneswar-guide",
     title:
@@ -267,7 +416,7 @@ export const blogs: BlogPostData[] = [
       "There are three main types of hearing loss: sensorineural, conductive, and mixed. Sensorineural hearing loss is the most common type, usually caused by damage to the tiny hair cells within the inner ear (cochlea) or the auditory nerve. This can happen due to natural aging (presbycusis), prolonged exposure to loud noises, genetics, or illnesses. Conductive hearing loss occurs when sound cannot pass efficiently through the outer or middle ear, often caused by fluid buildup, ear infections, or earwax blockage. Mixed hearing loss is a combination of both.",
       "At NANA Hearing Clinic, we emphasize the importance of early diagnosis. If you find yourself asking others to repeat themselves frequently, struggling to follow conversations in noisy environments, or hearing a persistent ringing in your ears (tinnitus), it is time to schedule a professional hearing assessment. Modern audiology offers highly effective solutions, ranging from advanced digital hearing aids to specialized therapies, restoring your connection to the sounds that matter most.",
     ],
-    image: "/images/Hearing-loss-ear.jpg",
+    image: "/images/Profile/blog_1_img.jpeg",
     imageAlt: "Understanding hearing loss causes and symptoms at NANA Clinic",
     date: "August 10, 2026",
     category: "Hearing Health",
@@ -283,7 +432,7 @@ export const blogs: BlogPostData[] = [
       "One of the most exciting developments is the rise of Invisible-in-Canal (IIC) and Completely-in-Canal (CIC) hearing aids. These tiny machines sit deep inside your ear canal, making them virtually invisible to the naked eye. Despite their miniature size, they pack powerful digital processors that automatically adapt to your surroundings, amplifying speech while suppressing background noise for a clean, natural sound experience.",
       "In addition to discretion, modern hearing devices feature state-of-the-art smartphone connectivity. You can stream phone calls, music, and television audio directly to your hearing aids via Bluetooth. Rechargeable models have also eliminated the hassle of tiny batteries, offering a full day of usage on a single charge. At NANA Hearing Clinic, we offer free trials of these advanced models to help you find the perfect fit for your lifestyle.",
     ],
-    image: "/images/Ear-machine-24.jpg",
+    image: "/images/Profile/blog_1_img.jpeg",
     imageAlt: "Invisible and digital hearing aid technology at NANA Clinic",
     date: "August 08, 2026",
     category: "Technology",
@@ -299,7 +448,7 @@ export const blogs: BlogPostData[] = [
       "Speech and language delays can manifest in various ways, including difficulty understanding others, struggle to express thoughts, stuttering, or mispronouncing age-appropriate sounds. Early intervention, ideally before age five, is highly effective because a child's brain is rapidly developing and highly adaptable. Speech therapy doesn't just help children speak clearly; it also boosts their self-confidence, improves social interactions, and prepares them for school success.",
       "At NANA Hearing Clinic, our speech therapy programs are tailored to each child's unique needs. We use engaging, play-based techniques to help children build vocabulary, improve articulation, and master communication in a fun and supportive environment. If you have concerns about your child's speech milestones, consulting a specialist early is the best step you can take.",
     ],
-    image: "/images/treating-a-patient-3.jpg",
+    image: "/images/Profile/blog_1_img.jpeg",
     imageAlt: "Early speech therapy consultation at NANA Speech & Hearing Clinic",
     date: "August 05, 2026",
     category: "Speech Care",

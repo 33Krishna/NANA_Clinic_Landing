@@ -61,6 +61,7 @@ const BlogPost = ({ forcedId }: BlogPostProps) => {
           name="description"
           content={blog.metaDescription || blog.excerpt}
         />
+        {blog.keywords && <meta name="keywords" content={blog.keywords} />}
       </Helmet>
 
       <Navbar />
@@ -306,11 +307,23 @@ const BlogPost = ({ forcedId }: BlogPostProps) => {
                     </span>
                   </p>
                 )}
-                <p className="flex items-start gap-2.5">
-                  <MapPin className="w-5 h-5 text-clinic-primary shrink-0 mt-0.5" />
-                  <span>{blog.ctaBox.address}</span>
-                </p>
-                <p className="flex items-center gap-2.5">
+                {blog.ctaBox.branchLocations &&
+                  blog.ctaBox.branchLocations.map((branch, bIdx) => (
+                    <p key={bIdx} className="flex items-start gap-2.5">
+                      <MapPin className="w-5 h-5 text-clinic-primary shrink-0 mt-0.5" />
+                      <span>
+                        <strong className="text-white">{branch.label}:</strong>{" "}
+                        {branch.address}
+                      </span>
+                    </p>
+                  ))}
+                {blog.ctaBox.address && (
+                  <p className="flex items-start gap-2.5">
+                    <MapPin className="w-5 h-5 text-clinic-primary shrink-0 mt-0.5" />
+                    <span>{blog.ctaBox.address}</span>
+                  </p>
+                )}
+                <p className="flex flex-wrap items-center gap-2">
                   <PhoneCall className="w-5 h-5 text-clinic-primary shrink-0" />
                   <a
                     href={blog.ctaBox.telHref}
@@ -318,7 +331,20 @@ const BlogPost = ({ forcedId }: BlogPostProps) => {
                   >
                     {blog.ctaBox.phone}
                   </a>
-                  <span className="text-white/75">({blog.ctaBox.hours})</span>
+                  {blog.ctaBox.secondaryPhone && blog.ctaBox.secondaryTelHref && (
+                    <>
+                      <span className="text-white/60">/</span>
+                      <a
+                        href={blog.ctaBox.secondaryTelHref}
+                        className="font-semibold text-white hover:text-clinic-primary transition-colors"
+                      >
+                        {blog.ctaBox.secondaryPhone}
+                      </a>
+                    </>
+                  )}
+                  {blog.ctaBox.hours && (
+                    <span className="text-white/75">({blog.ctaBox.hours})</span>
+                  )}
                 </p>
               </div>
               <div className="flex flex-wrap gap-3">
