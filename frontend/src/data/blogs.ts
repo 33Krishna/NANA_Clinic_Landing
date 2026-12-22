@@ -3,11 +3,18 @@ export interface BlogHighlightItem {
   description: string;
 }
 
+export interface BlogSubsection {
+  subheading: string;
+  paragraphs?: string[];
+  bullets?: { label?: string; text: string }[];
+}
+
 export interface BlogSection {
   heading: string;
   paragraphs?: string[];
   bullets?: { label?: string; text: string }[];
   orderedSteps?: { label: string; text: string }[];
+  subsections?: BlogSubsection[];
   table?: {
     headers: [string, string];
     rows: [string, string][];
@@ -58,6 +65,161 @@ export interface BlogPostData {
 }
 
 export const blogs: BlogPostData[] = [
+  {
+    id: "hearing-aid-care-troubleshooting-odisha",
+    title:
+      "Hearing Aid Care & Troubleshooting: How to Keep Clear Sound in Odisha’s Climate",
+    seoTitle:
+      "Hearing Aid Care & Troubleshooting in Odisha: Keep Your Devices Clear | NANA Clinic",
+    metaDescription:
+      "Hearing aid whistling, muffled sound, or moisture trouble? Learn practical care, troubleshooting, and diagnostic hearing test steps in Bhubaneswar, Cuttack & Jajpur.",
+    keywords:
+      "hearing aid repair Bhubaneswar, hearing aid troubleshooting Cuttack, hearing test Jajpur, rechargeable vs battery hearing aids Odisha, speech therapy Odisha, NANA Speech and Hearing Clinic",
+    excerpt:
+      "Hearing aid whistling, muffled sound, or moisture trouble? Learn practical care, troubleshooting, and diagnostic hearing test steps in Bhubaneswar, Cuttack & Jajpur.",
+    content: [
+      "Getting fitted with a hearing aid is a major milestone, yet many people across Bhubaneswar, Cuttack, and Jajpur stop wearing theirs after a few frustrating hiccups—a sudden whistle, muffled speech, or a device that dies halfway through the afternoon. Most of the time, those issues are not permanent failures; they are everyday maintenance or fitting concerns that can be resolved quickly.",
+      "At NANA Speech & Hearing Clinic, led by Dr. Prateek Nayak (Head Audiologist, Speech Therapist & Voice Specialist), our daily focus is helping patients recognize early hearing changes, verify their baselines through accurate diagnostic testing, and keep their hearing aids performing reliably—while also supporting speech clarity and rehabilitation whenever needed.",
+    ],
+    sections: [
+      {
+        heading: "1. Hearing Loss Symptoms That Signal a Checkup or Re-Fit",
+        paragraphs: [
+          "Whether you are noticing changes for the first time or already wear amplification, certain symptoms point straight to an audiological review:",
+        ],
+        bullets: [
+          {
+            label: "Sudden Shift in Clarity",
+            text: "Speech sounds dull, tinny, or harder to separate from ceiling fans, traffic, or family chatter.",
+          },
+          {
+            label: "One-Sided Drops or Fullness",
+            text: "Hearing noticeably weaker in one ear, accompanied by pressure or earwax buildup.",
+          },
+          {
+            label: "Constantly Changing Volume",
+            text: "Turning the app or wheel up in quiet rooms and still struggling in restaurants or weddings.",
+          },
+          {
+            label: "Listening Exhaustion",
+            text: "Ending the day with headaches or mental fatigue from straining to fill in missing consonants.",
+          },
+        ],
+      },
+      {
+        heading:
+          "2. Diagnostic Hearing Tests: Checking the Baseline Before Adjusting Devices",
+        paragraphs: [
+          'Before assuming a hearing aid is "broken," a clinician checks both the ear canal and your current hearing thresholds:',
+        ],
+        bullets: [
+          {
+            label: "Otoscopy & Wax Check",
+            text: "Confirms whether earwax, sweat debris, or dome blockage is stopping sound from reaching the eardrum.",
+          },
+          {
+            label: "Pure Tone & Speech Audiometry",
+            text: "Measures whether your hearing thresholds have shifted since your last fitting and how well you recognize speech in quiet and noise.",
+          },
+          {
+            label: "Real-Ear & Fitting Verification",
+            text: "Ensures amplification matches your current audiogram rather than over-amplifying or under-serving high frequencies.",
+          },
+        ],
+      },
+      {
+        heading:
+          "3. Selection, Fittings, Rechargeable vs. Battery & Troubleshooting",
+        paragraphs: [
+          "Choosing and maintaining the right setup makes the difference between sitting in a drawer and effortless daily use:",
+        ],
+        subsections: [
+          {
+            subheading: "Selection & Professional Fittings",
+            bullets: [
+              {
+                label: "Style Fit",
+                text: "Receiver-in-Canal (RIC) models balance discreet comfort with strong speech clarity, while custom in-the-ear shells suit specific anatomy or glasses wearers.",
+              },
+              {
+                label: "Follow-Up Tuning",
+                text: 'Real-world adjustments after the first 2–4 weeks resolve "echoey" own-voice sensations and harsh background peaks.',
+              },
+            ],
+          },
+          {
+            subheading: "Rechargeable vs. Battery-Operated in Odisha",
+            bullets: [
+              {
+                label: "Rechargeable Units",
+                text: "Sealed battery chambers reduce sweat and dust entry during humid coastal months and eliminate tiny battery swaps, provided you dock them nightly and clean charging contacts.",
+              },
+              {
+                label: "Zinc-Air Battery Units",
+                text: "Offer quick swaps during long travel or outages, though opening the battery door exposes internals to humidity—making a drying jar or electronic dehumidifier essential.",
+              },
+            ],
+          },
+          {
+            subheading: "Quick Troubleshooting Checklist",
+            bullets: [
+              {
+                label: "Whistling / Feedback",
+                text: "Check that the dome or earmold is seated fully, replace a torn or clogged wax guard, and clear excess earwax.",
+              },
+              {
+                label: "Weak or Dead Sound",
+                text: "Swap in a fresh wax trap, verify the charging dock LED/contacts, or test a new battery tab after letting it breathe for a minute.",
+              },
+              {
+                label: "Moisture Muffling",
+                text: "Air the tubing/receiver and store devices in a dehumidifier overnight rather than using hairdryers or heat.",
+              },
+            ],
+          },
+        ],
+      },
+      {
+        heading: "4. Secondary Focus: Where Speech Therapy Fits In",
+        paragraphs: [
+          "Hearing restoration and speech work hand in hand. For adults who lived with untreated hearing loss for years, brief auditory-verbal practice and clarity coaching can speed up comfort with new sounds. For children with speech delays, articulation errors, or post-stroke communication changes, pairing audiological checks with targeted speech therapy ensures both input and expression are addressed.",
+        ],
+      },
+    ],
+    ctaBox: {
+      heading: "Book Your Hearing Test, Fitting, or Repair in Odisha",
+      subtitle:
+        "If your hearing aid needs cleaning, reprogramming, or a fresh evaluation—or if you want to test modern options—schedule a visit with Dr. Prateek Nayak (Head Audiologist, Speech Therapist & Voice Specialist) at NANA Speech & Hearing Clinic:",
+      branchLocations: [
+        {
+          label: "Bhubaneswar (Main Branch)",
+          address:
+            "1st Floor, 772, In front of Maharshi College, Saheed Nagar, Bhubaneswar – 751007",
+        },
+        {
+          label: "Cuttack Branch",
+          address:
+            "Near UCO Bank ATM, Kathagola Road, Mangalabag, Cuttack – 753001",
+        },
+        {
+          label: "Jajpur Branch",
+          address:
+            "Laxmi Bhandar, Near Bharat Petrol Pump, Duburi Square, Jajpur – 755026",
+        },
+      ],
+      phone: "+91 72054 54269",
+      telHref: "tel:+917205454269",
+      secondaryPhone: "+91 99388 34269",
+      secondaryTelHref: "tel:+919938834269",
+      website: "https://nanahearing.com/",
+    },
+    image: "/images/Profile/hearing-aid-care-troubleshooting-odisha.webp",
+    imageAlt:
+      "Audiologist explaining ear anatomy and hearing aid care to a patient at NANA Speech & Hearing Clinic Odisha",
+    date: "December 22, 2026",
+    category: "Hearing Aid Care",
+    readTime: "5 min read",
+  },
   {
     id: "early-signs-hearing-loss-hearing-test-odisha",
     title:

@@ -192,6 +192,38 @@ const BlogPost = ({ forcedId }: BlogPostProps) => {
                     </div>
                   )}
 
+                  {section.subsections &&
+                    section.subsections.map((sub, subIdx) => (
+                      <div key={subIdx} className="pt-2 space-y-3">
+                        <h3 className="text-xl font-bold text-clinic-accent">
+                          {sub.subheading}
+                        </h3>
+                        {sub.paragraphs &&
+                          sub.paragraphs.map((sp, spIdx) => (
+                            <p key={spIdx} className="text-base sm:text-lg">
+                              {sp}
+                            </p>
+                          ))}
+                        {sub.bullets && sub.bullets.length > 0 && (
+                          <div className="bg-white rounded-2xl border border-clinic-primary/20 p-5 sm:p-6 shadow-sm space-y-3">
+                            {sub.bullets.map((bullet, bIdx) => (
+                              <div key={bIdx} className="flex items-start gap-3">
+                                <CheckCircle2 className="h-5 w-5 text-clinic-primary shrink-0 mt-1" />
+                                <p className="text-base text-gray-700 m-0">
+                                  {bullet.label && (
+                                    <strong className="text-clinic-accent font-semibold">
+                                      {bullet.label}:{" "}
+                                    </strong>
+                                  )}
+                                  {bullet.text}
+                                </p>
+                              </div>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                    ))}
+
                   {section.table && (
                     <div className="overflow-x-auto rounded-2xl border border-clinic-primary/20 shadow-sm bg-white my-6">
                       <table className="w-full text-left border-collapse">
