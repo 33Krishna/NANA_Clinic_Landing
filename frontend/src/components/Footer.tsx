@@ -1,5 +1,5 @@
 import React from "react";
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import { FaFacebook, FaInstagram, FaLinkedin, FaYoutube } from "react-icons/fa";
 import { FaXTwitter } from "react-icons/fa6";
 import { CiLocationOn } from "react-icons/ci";
@@ -92,52 +92,52 @@ const Footer = () => {
             </h3>
             <ul className="space-y-3">
               <li>
-                <a
+                <Link
                   href="/#home"
                   className="text-gray-600 hover:text-clinic-primary transition-colors text-sm"
                 >
                   Home
-                </a>
+                </Link>
               </li>
               <li>
                 <Link
-                  to="/branches"
+                  href="/branches"
                   className="text-gray-600 hover:text-clinic-primary transition-colors text-sm"
                 >
                   Our Branches
                 </Link>
               </li>
               <li>
-                <a
+                <Link
                   href="/#services"
                   className="text-gray-600 hover:text-clinic-primary transition-colors text-sm"
                 >
                   Services
-                </a>
+                </Link>
               </li>
               <li>
-                <a
+                <Link
                   href="/#about"
                   className="text-gray-600 hover:text-clinic-primary transition-colors text-sm"
                 >
                   About Us
-                </a>
+                </Link>
               </li>
               <li>
-                <a
+                <Link
                   href="/#testimonials"
                   className="text-gray-600 hover:text-clinic-primary transition-colors text-sm"
                 >
                   Testimonials
-                </a>
+                </Link>
               </li>
               <li>
-                <a
+                <Link
                   href="/#appointment"
                   className="text-gray-600 hover:text-clinic-primary transition-colors text-sm"
                 >
                   Book Appointment
-                </a>
+                </Link>
               </li>
             </ul>
           </div>
@@ -150,57 +150,57 @@ const Footer = () => {
             <ul className="space-y-3">
               
               <li>
-                <a
+                <Link
                   href="/#services"
                   className="text-gray-600 hover:text-clinic-primary transition-colors text-sm"
                 >
                   Hearing Assessments
-                </a>
+                </Link>
               </li>
               
               <li>
-                <a
+                <Link
                   href="/#services"
                   className="text-gray-600 hover:text-clinic-primary transition-colors text-sm"
                 >
                   Hearing Aid trial & Fitting
-                </a>
+                </Link>
               </li>
               
               <li>
-                <a
+                <Link
                   href="/#services"
                   className="text-gray-600 hover:text-clinic-primary transition-colors text-sm"
                 >
                   Ear Wax Removal
-                </a>
+                </Link>
               </li>
               
               <li>
-                <a
+                <Link
                   href="/#services"
                   className="text-gray-600 hover:text-clinic-primary transition-colors text-sm"
                 >
                   Tinnitus Management
-                </a>
+                </Link>
               </li>
               
               <li>
-                <a
+                <Link
                   href="/#services"
                   className="text-gray-600 hover:text-clinic-primary transition-colors text-sm"
                 >
                   Speech Therapy
-                </a>
+                </Link>
               </li>
               
               <li>
-                <a
+                <Link
                   href="/#services"
                   className="text-gray-600 hover:text-clinic-primary transition-colors text-sm"
                 >
                   Occupational Therapy
-                </a>
+                </Link>
               </li>
             </ul>
           </div>
@@ -252,7 +252,7 @@ const Footer = () => {
               </p>
             </div>
             <Link
-              to="/branches"
+              href="/branches"
               className="inline-flex items-center gap-1.5 text-sm font-semibold text-clinic-primary hover:text-clinic-accent transition-colors"
             >
               <span>View all branch details &amp; maps</span>
@@ -306,7 +306,7 @@ const Footer = () => {
                     <span>Call Now</span>
                   </a>
                   <Link
-                    to={branch.pageSlug}
+                    href={branch.pageSlug}
                     className="flex items-center justify-center gap-1.5 bg-white hover:bg-clinic-muted text-clinic-accent border border-gray-200 font-medium py-2 px-3 rounded-lg transition-all duration-300 text-xs"
                     aria-label={`View ${branch.city} branch details and map`}
                   >

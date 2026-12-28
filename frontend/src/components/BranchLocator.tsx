@@ -1,5 +1,7 @@
+"use client";
+
 import React, { useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import {
   MapPin,
   Phone,
@@ -59,7 +61,7 @@ const BranchLocator = () => {
           </div>
 
           <Link
-            to="/branches"
+            href="/branches"
             className="inline-flex items-center gap-2 self-start md:self-auto px-5 py-2.5 rounded-full bg-white border border-clinic-primary text-clinic-accent hover:bg-clinic-primary hover:text-white font-medium text-sm transition-all duration-300 shadow-sm"
           >
             <span>Explore Full Branch Details</span>

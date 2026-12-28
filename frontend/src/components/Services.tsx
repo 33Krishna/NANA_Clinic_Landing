@@ -1,3 +1,4 @@
+"use client";
 
 import { LucideSpeech } from 'lucide-react';
 import React, { useEffect, useRef } from 'react';

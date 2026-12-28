@@ -1,69 +1,49 @@
-# Welcome to your Lovable project
+# NANA Speech & Hearing Clinic — Frontend (Next.js)
 
-## Project info
+This is the frontend web application for **NANA Speech & Hearing Clinic**, built with **Next.js App Router**, **React**, **TypeScript**, **Tailwind CSS 3**, and **shadcn/ui**.
 
-**URL**: https://lovable.dev/projects/78fd66cf-ff14-427b-9124-65b701eb2887
+## Tech Stack
 
-## How can I edit this code?
+- **Framework:** Next.js 16.x (App Router)
+- **UI Library:** React 19.x, Radix UI, shadcn/ui, Lucide React, React Icons
+- **Styling:** Tailwind CSS 3.4.x, `tailwindcss-animate`
+- **State / Data:** TanStack React Query
+- **Analytics:** Google Analytics (`gtag.js`), Facebook Pixel (`next/script`)
+- **Deployment:** Vercel (native Next.js framework detection)
 
-There are several ways of editing your application.
+## Getting Started
 
-**Use Lovable**
-
-Simply visit the [Lovable Project](https://lovable.dev/projects/78fd66cf-ff14-427b-9124-65b701eb2887) and start prompting.
-
-Changes made via Lovable will be committed automatically to this repo.
-
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
-
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
+```bash
+npm install
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+The development server runs at `http://localhost:8080`.
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+## Available Scripts
 
-**Use GitHub Codespaces**
+| Command | Description |
+|---|---|
+| `npm run dev` | Start Next.js development server on port 8080 |
+| `npm run build` | Build production bundle |
+| `npm run start` | Start production server on port 8080 |
+| `npm run lint` | Run ESLint |
+| `npm run typecheck` | Run TypeScript type checking (`tsc --noEmit`) |
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+## API Proxy & Backend Integration
 
-## What technologies are used for this project?
+- Appointment bookings submit via WhatsApp (`https://wa.me/917205454269`).
+- `/api/:path*` requests are proxied to `https://nana-clinic-prateek.vercel.app/api/:path*` via `rewrites()` in `next.config.mjs`.
 
-This project is built with .
+## Environment Variables
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+No `NEXT_PUBLIC_*` environment variables are currently required for the frontend build.
 
-## How can I deploy this project?
+## Deployment (Vercel)
 
-Simply open [Lovable](https://lovable.dev/projects/78fd66cf-ff14-427b-9124-65b701eb2887) and click on Share -> Publish.
+- **Framework Preset:** Next.js
+- **Root Directory:** `frontend`
+- **Build Command:** `npm run build`
+- **Output Directory:** Default (`.next`)
 
-## I want to use a custom domain - is that possible?
-
-We don't support custom domains (yet). If you want to deploy your project under your own domain then we recommend using Netlify. Visit our docs for more details: [Custom domains](https://docs.lovable.dev/tips-tricks/custom-domain/)
+See [docs/NEXTJS_MIGRATION_REPORT.md](docs/NEXTJS_MIGRATION_REPORT.md) for full migration details and rollback instructions.

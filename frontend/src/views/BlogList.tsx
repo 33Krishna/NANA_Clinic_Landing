@@ -1,5 +1,7 @@
+"use client";
+
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ActionButtons from "@/components/ActionButtons";
@@ -134,7 +136,7 @@ const BlogList = () => {
                     {/* Read More Link */}
                     <div className="pt-5 border-t border-gray-100 mt-6 flex items-center justify-end">
                       <Link
-                        to={`/blog/${blog.id}`}
+                        href={`/blog/${blog.id}`}
                         className="inline-flex items-center text-sm font-semibold text-clinic-primary group-hover:text-clinic-accent transition-colors duration-300 gap-1.5"
                       >
                         Read Post

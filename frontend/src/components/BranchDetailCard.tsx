@@ -1,5 +1,5 @@
 import React from "react";
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import {
   MapPin,
   Phone,
@@ -187,7 +187,7 @@ const BranchDetailCard: React.FC<BranchDetailCardProps> = ({ branch }) => {
             </div>
 
             <Link
-              to="/#appointment"
+              href="/#appointment"
               className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-clinic-accent hover:bg-clinic-primary text-white text-sm font-semibold transition-colors flex-shrink-0"
             >
               <CalendarCheck className="w-4 h-4" />

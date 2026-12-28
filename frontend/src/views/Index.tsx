@@ -1,6 +1,6 @@
+"use client";
+
 import React, { useEffect } from 'react';
-import { useLocation } from 'react-router-dom';
-import { Toaster } from "@/components/ui/toaster";
 import Navbar from '@/components/Navbar';
 import HeroLanding from '@/components/HeroLanding';
 import DiscountAndFeatures from '@/components/DiscountAndFeatures';
@@ -8,7 +8,6 @@ import AppointmentForm from '@/components/AppointmentForm';
 import NearMeSection from '@/components/NearMeSection';
 import Footer from '@/components/Footer';
 import ActionButtons from '@/components/ActionButtons';
-import FacebookPixel from '@/components/FacebookPixel';
 import ProcessCards from '@/components/ProcessCards';
 import HearingAidsTypes from '@/components/HearingAidsTypes';
 import BrandSlider from '@/components/BrandSlider';
@@ -21,11 +20,9 @@ import FAQSection from '@/components/FAQSection';
 import BranchLocator from '@/components/BranchLocator';
 
 const Index = () => {
-  const location = useLocation();
-
   useEffect(() => {
-    if (location.hash) {
-      const targetId = location.hash.replace('#', '');
+    if (window.location.hash) {
+      const targetId = window.location.hash.replace('#', '');
       const timer = setTimeout(() => {
         const element = document.getElementById(targetId);
         if (element) {
@@ -34,7 +31,7 @@ const Index = () => {
       }, 150);
       return () => clearTimeout(timer);
     }
-  }, [location]);
+  }, []);
 
   useEffect(() => {
     // Activate reveal animations on scroll
@@ -63,7 +60,6 @@ const Index = () => {
 
   return (
     <div id="home" className="min-h-screen bg-gradient-to-b from-clinic-secondary via-white to-clinic-secondary">
-      <FacebookPixel />
       <Navbar />
       <HeroLanding />
       <DiscountAndFeatures />
@@ -81,7 +77,6 @@ const Index = () => {
       <BranchLocator />
       <Footer />
       <ActionButtons />
-      <Toaster />
     </div>
   );
 };
