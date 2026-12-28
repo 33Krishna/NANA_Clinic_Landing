@@ -1,10 +1,10 @@
-import Signia from '/images/Brands/Signia.jpg'
-import Oticon from '/images/Brands/Oticon.jpg'
-import Phonak from '/images/Brands/Phonak.jpg'
-import ReSound from '/images/Brands/ReSound.jpg'
-import Unitron from '/images/Brands/Unitron.jpg'
-import Widex from '/images/Brands/Widex.jpg'
-import AuthorisedPartner from '/images/Brands/AuthorisedPartner.png'
+const Signia = "/images/Brands/Signia.jpg";
+const Oticon = "/images/Brands/Oticon.jpg";
+const Phonak = "/images/Brands/Phonak.jpg";
+const ReSound = "/images/Brands/ReSound.jpg";
+const Unitron = "/images/Brands/Unitron.jpg";
+const Widex = "/images/Brands/Widex.jpg";
+const AuthorisedPartner = "/images/Brands/AuthorisedPartner.png";
 
 
 const BrandSlider = () => {

@@ -1,16 +1,19 @@
 
-import { useLocation, Link } from "react-router-dom";
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 
 const NotFound = () => {
-  const location = useLocation();
+  const pathname = usePathname();
 
   useEffect(() => {
     console.error(
       "404 Error: User attempted to access non-existent route:",
-      location.pathname
+      pathname
     );
-  }, [location.pathname]);
+  }, [pathname]);
 
   return (
     <div className="min-h-screen flex flex-col items-center justify-center bg-clinic-secondary p-4">
@@ -23,7 +26,7 @@ const NotFound = () => {
           Sorry, we couldn't find the page you're looking for. It might have been moved or deleted.
         </p>
         <Link 
-          to="/" 
+          href="/" 
           className="button-primary inline-flex items-center"
         >
           <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mr-2" viewBox="0 0 20 20" fill="currentColor">

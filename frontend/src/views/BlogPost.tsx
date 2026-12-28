@@ -1,6 +1,8 @@
+"use client";
+
 import React from "react";
-import { useParams, Link } from "react-router-dom";
-import { Helmet } from "react-helmet";
+import Link from "next/link";
+import { useParams } from "next/navigation";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ActionButtons from "@/components/ActionButtons";
@@ -23,7 +25,8 @@ interface BlogPostProps {
 }
 
 const BlogPost = ({ forcedId }: BlogPostProps) => {
-  const { id } = useParams<{ id: string }>();
+  const params = useParams<{ id: string }>();
+  const id = typeof params?.id === "string" ? params.id : undefined;
   const slug = forcedId || id;
   const blog = blogs.find(
     (b) => b.id === slug || (slug ? b.aliases?.includes(slug) : false)
@@ -41,7 +44,7 @@ const BlogPost = ({ forcedId }: BlogPostProps) => {
             <p className="text-gray-600 mb-6">
               The article you are looking for does not exist or has been moved.
             </p>
-            <Link to="/blog">
+            <Link href="/blog">
               <Button className="bg-clinic-primary text-white hover:bg-clinic-accent rounded-full px-6">
                 Back to Blog
               </Button>
@@ -55,22 +58,13 @@ const BlogPost = ({ forcedId }: BlogPostProps) => {
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-clinic-secondary via-white to-clinic-secondary flex flex-col">
-      <Helmet>
-        <title>{blog.seoTitle || blog.title}</title>
-        <meta
-          name="description"
-          content={blog.metaDescription || blog.excerpt}
-        />
-        {blog.keywords && <meta name="keywords" content={blog.keywords} />}
-      </Helmet>
-
       <Navbar />
 
       <main className="flex-grow pt-32 pb-20 px-4 sm:px-6 lg:px-8">
         <article className="max-w-3xl mx-auto">
           {/* Back Button */}
           <Link
-            to="/blog"
+            href="/blog"
             className="inline-flex items-center text-sm font-semibold text-clinic-primary hover:text-clinic-accent transition-colors duration-300 gap-1.5 mb-8 group"
           >
             <ArrowLeft className="h-4 w-4 transform group-hover:-translate-x-1 transition-transform" />
@@ -381,7 +375,7 @@ const BlogPost = ({ forcedId }: BlogPostProps) => {
               </div>
               <div className="flex flex-wrap gap-3">
                 <Link
-                  to="/#appointment"
+                  href="/#appointment"
                   className="inline-flex items-center justify-center bg-white text-clinic-accent hover:bg-clinic-muted font-semibold px-6 py-2.5 rounded-full transition-colors text-sm sm:text-base"
                 >
                   Book Consultation

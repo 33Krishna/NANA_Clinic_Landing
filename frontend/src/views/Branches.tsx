@@ -1,5 +1,7 @@
-import React, { useEffect, useState } from "react";
-import { useSearchParams } from "react-router-dom";
+"use client";
+
+import React, { useEffect } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ActionButtons from "@/components/ActionButtons";
@@ -20,25 +22,21 @@ const normalizeBranchParam = (param: string | null): BranchFilter => {
 };
 
 const Branches = () => {
-  const [searchParams, setSearchParams] = useSearchParams();
-  const initialParam = searchParams.get("branch");
-  const validFilter: BranchFilter = normalizeBranchParam(initialParam);
-
-  const [selectedFilter, setSelectedFilter] =
-    useState<BranchFilter>(validFilter);
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const selectedFilter: BranchFilter = normalizeBranchParam(
+    searchParams.get("branch")
+  );
 
   useEffect(() => {
-    const param = searchParams.get("branch");
-    setSelectedFilter(normalizeBranchParam(param));
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, [searchParams]);
 
   const handleFilterChange = (filter: BranchFilter) => {
-    setSelectedFilter(filter);
     if (filter === "all") {
-      setSearchParams({});
+      router.replace("/branches", { scroll: false });
     } else {
-      setSearchParams({ branch: filter });
+      router.replace(`/branches?branch=${filter}`, { scroll: false });
     }
   };
 

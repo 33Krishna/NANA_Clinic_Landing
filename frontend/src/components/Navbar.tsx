@@ -1,7 +1,10 @@
+"use client";
+
 import React, { useState, useEffect, useRef } from "react";
 import { Menu, X, ChevronDown, MapPin } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -9,8 +12,8 @@ const Navbar = () => {
   const [locationDropdownOpen, setLocationDropdownOpen] = useState(false);
   const [mobileLocationOpen, setMobileLocationOpen] = useState(false);
   const locationDropdownRef = useRef<HTMLDivElement>(null);
-  const location = useLocation();
-  const navigate = useNavigate();
+  const pathname = usePathname();
+  const router = useRouter();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -49,7 +52,7 @@ const Navbar = () => {
     setLocationDropdownOpen(false);
     setMobileLocationOpen(false);
     setMobileMenuOpen(false);
-  }, [location.pathname, location.search]);
+  }, [pathname]);
 
   const locationOptions = [
     {
@@ -90,19 +93,19 @@ const Navbar = () => {
 
     const targetId = href.replace("#", "");
 
-    if (location.pathname === "/") {
+    if (pathname === "/") {
       const elem = document.getElementById(targetId);
       if (elem) {
         elem.scrollIntoView({ behavior: "smooth" });
       }
     } else {
-      navigate(`/${href}`);
+      router.push(`/${href}`);
     }
   };
 
   const handleHomeClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
     setMobileMenuOpen(false);
-    if (location.pathname === "/") {
+    if (pathname === "/") {
       e.preventDefault();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
@@ -121,7 +124,7 @@ const Navbar = () => {
         <div className="flex justify-between items-center">
           {/* Logo */}
           <Link
-            to="/"
+            href="/"
             onClick={handleHomeClick}
             className="flex items-center space-x-2"
           >
@@ -172,7 +175,7 @@ const Navbar = () => {
                           type="button"
                           onClick={() => {
                             setLocationDropdownOpen(false);
-                            navigate(opt.href);
+                            router.push(opt.href);
                           }}
                           className="w-full text-left px-4 py-2.5 hover:bg-clinic-muted/60 transition-colors flex items-start gap-3 group"
                         >
@@ -193,7 +196,7 @@ const Navbar = () => {
               ) : item.type === "route" ? (
                 <Link
                   key={item.name}
-                  to={item.href}
+                  href={item.href}
                   onClick={item.href === "/" ? handleHomeClick : () => setMobileMenuOpen(false)}
                   className="text-clinic-accent hover:text-clinic-primary font-medium transition-colors duration-300"
                 >
@@ -274,7 +277,7 @@ const Navbar = () => {
                         onClick={() => {
                           setMobileMenuOpen(false);
                           setMobileLocationOpen(false);
-                          navigate(opt.href);
+                          router.push(opt.href);
                         }}
                         className="w-full text-left py-1.5 px-2 rounded-lg text-sm text-clinic-accent hover:bg-clinic-muted/60 hover:text-clinic-primary font-medium flex items-center gap-2"
                       >
@@ -288,7 +291,7 @@ const Navbar = () => {
             ) : item.type === "route" ? (
               <Link
                 key={item.name}
-                to={item.href}
+                href={item.href}
                 className="block py-2 text-clinic-accent hover:text-clinic-primary font-medium"
                 onClick={item.href === "/" ? handleHomeClick : () => setMobileMenuOpen(false)}
               >
