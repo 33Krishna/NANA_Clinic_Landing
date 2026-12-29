@@ -148,7 +148,7 @@ const Footer = () => {
               Services
             </h3>
             <ul className="space-y-3">
-              
+
               <li>
                 <Link
                   href="/#services"
@@ -157,7 +157,7 @@ const Footer = () => {
                   Hearing Assessments
                 </Link>
               </li>
-              
+
               <li>
                 <Link
                   href="/#services"
@@ -166,7 +166,7 @@ const Footer = () => {
                   Hearing Aid trial & Fitting
                 </Link>
               </li>
-              
+
               <li>
                 <Link
                   href="/#services"
@@ -175,7 +175,7 @@ const Footer = () => {
                   Ear Wax Removal
                 </Link>
               </li>
-              
+
               <li>
                 <Link
                   href="/#services"
@@ -184,7 +184,7 @@ const Footer = () => {
                   Tinnitus Management
                 </Link>
               </li>
-              
+
               <li>
                 <Link
                   href="/#services"
@@ -193,7 +193,7 @@ const Footer = () => {
                   Speech Therapy
                 </Link>
               </li>
-              
+
               <li>
                 <Link
                   href="/#services"
@@ -232,8 +232,8 @@ const Footer = () => {
               <li className="flex items-start space-x-3">
                 <IoTimeOutline className="h-5 w-5 text-clinic-primary flex-shrink-0 mt-0.5" />
                 <span className="text-gray-600 text-sm">
-                  Mon - Sat: 9:00 AM - 8:00 PM <br />
-                  Sunday: Closed
+                  Mon - Sat: 9:00 AM - 7:30 PM <br />
+                  Sunday: 10:00 AM - 1:00 PM
                 </span>
               </li>
             </ul>

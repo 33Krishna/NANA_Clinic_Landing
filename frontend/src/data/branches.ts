@@ -107,7 +107,7 @@ export const branchesData: BranchData[] = [
       "Hello, I would like to book an appointment at the Kataka branch."
     )}`,
     email: CLINIC_EMAIL,
-    hours: "Mon - Sat: 9:30 AM - 6:30 PM",
+    hours: "Mon - Sat: 9:30 AM - 7:00 PM",
     weekendHours: "Sunday: 10:00 AM - 1:00 PM",
     leadSpecialist: "Dr. Prateek Nayak — Head Audiologist & Speech Specialist",
     heroImage: "/images/form-picture.jpg",
