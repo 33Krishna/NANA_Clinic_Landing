@@ -4,6 +4,7 @@ import Providers from "./providers";
 import "../index.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.nanahearing.com"),
   title: "German Digital hearing aid | Invisible & Best service facility",
   description:
     "Best hearing aid machine | tiny & affordable - price starts 11000/- | Home visit facility. Call 7205454269",
