@@ -13,6 +13,9 @@ export function generateMetadata(): Metadata {
     title: blog.seoTitle || blog.title,
     description: blog.metaDescription || blog.excerpt,
     ...(blog.keywords ? { keywords: blog.keywords } : {}),
+    alternates: {
+      canonical: "/cuttack/hearing-aid-center-cuttack-guide",
+    },
   };
 }
 

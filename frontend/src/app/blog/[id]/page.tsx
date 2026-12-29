@@ -20,6 +20,13 @@ export async function generateStaticParams() {
   return params;
 }
 
+const DEDICATED_GUIDE_CANONICAL: Record<string, string> = {
+  "hearing-aid-clinic-bhubaneswar-guide":
+    "/hearing-aid-clinic-bhubaneswar-guide",
+  "hearing-aid-center-cuttack-guide":
+    "/cuttack/hearing-aid-center-cuttack-guide",
+};
+
 export async function generateMetadata({
   params,
 }: {
@@ -34,6 +41,9 @@ export async function generateMetadata({
     title: blog.seoTitle || blog.title,
     description: blog.metaDescription || blog.excerpt,
     ...(blog.keywords ? { keywords: blog.keywords } : {}),
+    alternates: {
+      canonical: DEDICATED_GUIDE_CANONICAL[blog.id] || `/blog/${blog.id}`,
+    },
   };
 }
 
